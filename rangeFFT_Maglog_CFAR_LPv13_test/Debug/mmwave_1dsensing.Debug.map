@@ -1,0 +1,2328 @@
+******************************************************************************
+            TI ARM Clang Linker PC v3.2.2                      
+******************************************************************************
+>> Linked Tue Apr 28 13:42:37 2026
+
+OUTPUT FILE NAME:   <rangeFFT_Maglog_CFAR_LPv13_test.out>
+ENTRY POINT SYMBOL: "_c_int00"  address: 00420b43
+
+
+MEMORY CONFIGURATION
+
+         name            origin    length      used     unused   attr    fill
+----------------------  --------  ---------  --------  --------  ----  --------
+  M4F_VECS              00400000   00000200  00000140  000000c0  RWIX
+  M4F_RAM12             00400200   00057e00  00025502  000328fe  RWIX
+  M4F_RBL               00458000   00008000  00004000  00004000  RWIX
+  M4F_RAM3              00460000   00020000  00000000  00020000  RWIX
+  HWASS_SHM_MEM         60000000   00080000  00000000  00080000  RWIX
+
+
+SEGMENT ALLOCATION MAP
+
+run origin  load origin   length   init length attrs members
+----------  ----------- ---------- ----------- ----- -------
+00400000    00400000    00000140   00000140    rw-
+  00400000    00400000    00000140   00000140    rw- .vectors
+00400200    00400200    0000cd00   00000000    rw-
+  00400200    00400200    0000cd00   00000000    rw- .bss
+0040cf00    0040cf00    0001809c   0001809c    r-x
+  0040cf00    0040cf00    00016180   00016180    r-x .text
+  00423080    00423080    00001f1c   00001f1c    r-- .rodata
+00424fa0    00424fa0    00000766   00000766    rw-
+  00424fa0    00424fa0    00000766   00000766    rw- .data
+00458000    00458000    00004000   00000000    rw-
+  00458000    00458000    00002000   00000000    rw- .stack
+  0045a000    0045a000    00002000   00000000    rw- .sysmem
+
+
+SECTION ALLOCATION MAP
+
+ output                                  attributes/
+section   page    origin      length       input sections
+--------  ----  ----------  ----------   ----------------
+.vectors   0    00400000    00000140     
+                  00400000    00000140     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : HwiP_armv7m_handlers_freertos.obj (.vectors)
+
+.bss       0    00400200    0000cd00     UNINITIALIZED
+                  00400200    00004000     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave_fullcfg.obj (.bss.gMmwHeapMem)
+                  00404200    00004000     (.common:gMainTaskStack)
+                  00408200    00002000     mmw_1dsensing.o (.bss.gMmwCtrlTskStack)
+                  0040a200    00001000     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : port.obj (.bss.uxIdleTaskStack)
+                  0040b200    00000400                                                  : port.obj (.bss.uxTimerTaskStack)
+                  0040b600    000002a0     (.common:gMMWave_MCB)
+                  0040b8a0    00000280     (.common:gHwiCtrl)
+                  0040bb20    0000021c     lto36 (.bss.gUartObjects)
+                  0040bd3c    00000194     lto36 (.bss.gQspiObjects)
+                  0040bed0    00000140     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : tasks.obj (.bss.pxReadyTasksLists)
+                  0040c010    00000120     libsysbm.a : trgmsg.c.obj (.bss:_CIOBUF_)
+                  0040c130    00000100     lto36 (.bss.gHwaWinQ17)
+                  0040c230    00000100     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : timers.obj (.bss.prvCheckForValidListAndQueue.ucStaticTimerQueueStorage)
+                  0040c330    00000100     mmw_1dsensing.o (.bss.realFFT)
+                  0040c430    00000100     (.common:HwaParamsetIntr)
+                  0040c530    00000100     (.common:xQueueRegistry)
+                  0040c630    00000094     mmwavelink_m4.lib : rl_device.o (.bss.z_FeDriverData)
+                  0040c6c4    0000007c     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : port.obj (.bss.xIdleTaskTCB)
+                  0040c740    0000007c                                                  : port.obj (.bss.xTimerTaskTCB)
+                  0040c7bc    0000007c     (.common:gMainTaskObj)
+                  0040c838    00000070     (.common:gHwaObject)
+                  0040c8a8    00000060     mmw_1dsensing.o (.bss.chirpDoneSem)
+                  0040c908    00000060     mmw_1dsensing.o (.bss.frameDoneSem)
+                  0040c968    00000060     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : DebugP_freertos.obj (.bss.gDebugLogLockObj)
+                  0040c9c8    00000060     mmw_1dsensing.o (.bss.gEdmaTestDoneSem)
+                  0040ca28    00000060     mmw_1dsensing.o (.bss.gHwaDoneSem)
+                  0040ca88    00000060     (.common:gMmwOsalMutex)
+                  0040cae8    00000060     (.common:gMmwOsalSem)
+                  0040cb48    00000058     lto36 (.bss.gEdmaObjects)
+                  0040cba0    00000054     mmw_1dsensing.o (.bss.cliCfg)
+                  0040cbf4    00000048     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : timers.obj (.bss.prvCheckForValidListAndQueue.xStaticTimerQueue)
+                  0040cc3c    00000048     (.common:gRovDummyQueue)
+                  0040cc84    00000040     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave_fullcfg.obj (.bss.gMmwHeapObj)
+                  0040ccc4    00000040     (.common:AppDebugData)
+                  0040cd04    00000004                                                 : mmwave_link_xWRLx4xx.obj (.bss.MMWave_openLink.clpcTxcodes)
+                  0040cd08    00000038     (.common:gClockCtrl)
+                  0040cd40    00000020     mmw_1dsensing.o (.bss.edmaParam)
+                  0040cd60    00000020     mmw_1dsensing.o (.bss.gHwiFrameStartHwiObject)
+                  0040cd80    00000020     mmw_1dsensing.o (.bss.gHwirawADCChirpAvailableHwiObject)
+                  0040cda0    00000020     (.common:gTimerHwiObj)
+                  0040cdc0    00000014     mmw_1dsensing.o (.bss.intrObj)
+                  0040cdd4    00000014     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : timers.obj (.bss.xActiveTimerList1)
+                  0040cde8    00000014                                                  : timers.obj (.bss.xActiveTimerList2)
+                  0040cdfc    00000014                                                  : tasks.obj (.bss.xDelayedTaskList1)
+                  0040ce10    00000014                                                  : tasks.obj (.bss.xDelayedTaskList2)
+                  0040ce24    00000014                                                  : tasks.obj (.bss.xPendingReadyList)
+                  0040ce38    00000014                                                  : tasks.obj (.bss.xSuspendedTaskList)
+                  0040ce4c    00000014                                                  : tasks.obj (.bss.xTasksWaitingTermination)
+                  0040ce60    00000010     (.common:gFlashObject_MX25V1635F)
+                  0040ce70    00000008     mmw_flash_cal.o (.bss.gMmwDemoFlash)
+                  0040ce78    00000008     libsysbm.a : hostopen.c.obj (.bss.parmbuf)
+                  0040ce80    00000004     mmw_1dsensing.o (.bss.baseAddr)
+                  0040ce84    00000004     mmw_1dsensing.o (.bss.cnt_mmwave_test)
+                  0040ce88    00000004     mmw_1dsensing.o (.bss.distance_m)
+                  0040ce8c    00000004     mmw_1dsensing.o (.bss.dmaCh)
+                  0040ce90    00000004     mmw_1dsensing.o (.bss.dstBuffPtr)
+                  0040ce94    00000004     ti_drivers_open_close.o (.bss.gEdmaHandle)
+                  0040ce98    00000004     lto36 (.bss.gGpioBase)
+                  0040ce9c    00000004     mmw_1dsensing.o (.bss.gHwaHandle)
+                  0040cea0    00000004     lto36 (.bss.gLedPin)
+                  0040cea4    00000004     mmw_1dsensing.o (.bss.gMMWaveHandle)
+                  0040cea8    00000004     ti_drivers_open_close.o (.bss.gQspiHandle)
+                  0040ceac    00000004     ti_drivers_open_close.o (.bss.gUartHandle)
+                  0040ceb0    00000004     mmw_1dsensing.o (.bss.maxMag)
+                  0040ceb4    00000004     mmw_1dsensing.o (.bss.param)
+                  0040ceb8    00000004     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : timers.obj (.bss.pxCurrentTimerList)
+                  0040cebc    00000004                                                  : tasks.obj (.bss.pxDelayedTaskList)
+                  0040cec0    00000004                                                  : tasks.obj (.bss.pxOverflowDelayedTaskList)
+                  0040cec4    00000004                                                  : timers.obj (.bss.pxOverflowTimerList)
+                  0040cec8    00000004     mmw_1dsensing.o (.bss.regionId)
+                  0040cecc    00000004     mmw_1dsensing.o (.bss.srcBuffPtr)
+                  0040ced0    00000004     lto36 (.bss.sys_free)
+                  0040ced4    00000004     mmw_1dsensing.o (.bss.tcc)
+                  0040ced8    00000004     mmw_1dsensing.o (.bss.test_mmwave_test)
+                  0040cedc    00000004     (.common:gFlashHandle)
+                  0040cee0    00000004     (.common:gMainTask)
+                  0040cee4    00000004     (.common:gTimerBaseAddr)
+                  0040cee8    00000001     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave_link_xWRLx4xx.obj (.bss.MMWave_openLink.clpcCalTemp)
+                  0040cee9    00000001     mmw_1dsensing.o (.bss.gIsDownChirp)
+                  0040ceea    00000001     mmw_1dsensing.o (.bss.maxDistance)
+                  0040ceeb    00000015     --HOLE--
+
+.stack     0    00458000    00002000     UNINITIALIZED
+                  00458000    00000004     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : boot_armv7m.obj (.stack)
+                  00458004    00001ffc     --HOLE--
+
+.sysmem    0    0045a000    00002000     UNINITIALIZED
+                  0045a000    00000010     libc.a : memory.c.obj (.sysmem)
+                  0045a010    00001ff0     --HOLE--
+
+__llvm_prf_cnts 
+*          0    00400200    00000000     UNINITIALIZED
+
+__llvm_prf_bits 
+*          0    00400200    00000000     UNINITIALIZED
+
+.text      0    0040cf00    00016180     
+                  0040cf00    00000c64     libc.a : _scanfi.c.obj (.text.__TI_scanfi)
+                  0040db64    00000a30     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : printf.obj (.text._vsnprintf)
+                  0040e594    0000092c     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : hwa.obj (.text.HWA_configCommon)
+                  0040eec0    00000708     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave_link_common.obj (.text.MMWave_configureProfileChirp)
+                  0040f5c8    000006da     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : hwa.obj (.text.HWA_configParamSet)
+                  0040fca2    00000004     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave_link_xWRLx4xx.obj (.text.MMWave_TimeStamp)
+                  0040fca6    00000002     ti_board_config.o (.text.Board_init)
+                  0040fca8    00000640     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : printf.obj (.text._etoa)
+                  004102e8    00000580                                                  : printf.obj (.text._ftoa)
+                  00410868    000004f4     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : soc_rcm.obj (.text.SOC_rcmEnablePeripheralClock)
+                  00410d5c    000004ca     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : HwiP_armv7m.obj (.text.hwi)
+                  00411226    00000002     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : hwa.obj (.text.HWA_init)
+                  00411228    0000048c     libc.a : strtod.c.obj (.text.strtod)
+                  004116b4    00000452     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : hwa.obj (.text.HWA_validateParamSetConfig)
+                  00411b06    00000002     libclang_rt.builtins.a : aeabi_div0.c.obj (.text.__aeabi_ldiv0)
+                  00411b08    0000042c     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave_link_xWRLx4xx.obj (.text.MMWave_openLink)
+                  00411f34    0000040c     mmw_1dsensing.o (.text.Mmwave_Test)
+                  00412340    000003dc     common_full.o (.text.Mmwave_populateDefaultChirpControlCfg)
+                  0041271c    0000038e     mmw_1dsensing.o (.text.Mmwave_HwaInitConfig_FFT1D_CFAR)
+                  00412aaa    0000035a     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : hwa.obj (.text.HWA_open)
+                  00412e04    0000032c                                                 : edma.obj (.text.EDMAInitialize)
+                  00413130    000002f8                                                 : soc_rcm.obj (.text.SOC_rcmGetClkSrcAndDivValue)
+                  00413428    000002e6                                                 : qspi_edma.obj (.text.QSPI_edmaTransfer)
+                  0041370e    000002ce                                                 : uart_sci_edma.obj (.text.UART_edmaChannelConfig)
+                  004139dc    000002a8     mmw_1dsensing.o (.text.edma_interrupt_transfer)
+                  00413c84    0000029c     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : uart_sci.obj (.text.UART_open)
+                  00413f20    00000274     board.xwrL64xx.m4f.ti-arm-clang.debug.lib : flash_nor_qspi.obj (.text.Flash_norQspiSetQeBit)
+                  00414194    0000025a     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : edma.obj (.text.allocResource)
+                  004143ee    00000002     libc.a : _lock.c.obj (.text._nop)
+                  004143f0    00000258     lto36 (.text.Mmwave_populateDefaultProfileCfg)
+                  00414648    00000258     mmw_1dsensing.o (.text.mmwDemo_factoryCal)
+                  004148a0    0000023e     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : MpuP_armv7m.obj (.text.mpu)
+                  00414ade    0000023c     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : uart_sci.obj (.text.UART_controllerIsr)
+                  00414d1a    0000023c     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : printf.obj (.text._ntoa_format)
+                  00414f56    00000002                                                  : port.obj (.text.vPortConfigTimerForRunTimeStats)
+                  00414f58    00000228     mmw_1dsensing.o (.text.transmitOutput)
+                  00415180    000001fc     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave_link_common.obj (.text.MMWave_configureFrame)
+                  0041537c    000001f2                                                 : mmwave_link_common.obj (.text.MMWave_deviceGetVersion)
+                  0041556e    000001e6     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : qspi_edma.obj (.text.QSPI_edmaChannelConfig)
+                  00415754    000001dc                                                 : qspi.obj (.text.QSPI_spiMemMapRead)
+                  00415930    000001d8                                                 : uart_sci.obj (.text.UART_configInstance)
+                  00415b08    000001d4                                                 : qspi.obj (.text.QSPI_open)
+                  00415cdc    000001c8     libc.a : strtoll.c.obj (.text.strtoll)
+                  00415ea4    000001b6     libclang_rt.builtins.a : adddf3.S.obj (.text.adddf3_subdf3)
+                  0041605a    000001b4     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : HeapP_internal.obj (.text.pvHeapMalloc)
+                  0041620e    000001ae     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave_link_xWRLx4xx.obj (.text.MMWave_initMMWaveLink)
+                  004163bc    000001aa     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : uart_sci_edma.obj (.text.UART_writeDma)
+                  00416566    00000002     --HOLE-- [fill = 0]
+                  00416568    000001a8                                                 : edma.obj (.text.EDMA_freeResource)
+                  00416710    000001a8                                                 : uart_sci.obj (.text.UART_close)
+                  004168b8    0000019e     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : queue.obj (.text.xQueueSemaphoreTake)
+                  00416a56    00000196     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : edma.obj (.text.EDMA_transferCompletionMasterIsrFxn)
+                  00416bec    00000190     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : TaskP_freertos.obj (.text.TaskP_construct)
+                  00416d7c    00000186     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : edma.obj (.text.EDMA_open)
+                  00416f02    00000002     --HOLE-- [fill = 0]
+                  00416f04    00000180     libc.a : strtoull.c.obj (.text.strtoull)
+                  00417084    00000176     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : ClockP_freertos_m4.obj (.text.ClockP_init)
+                  004171fa    00000174     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : uart_sci.obj (.text.UART_write)
+                  0041736e    0000016a     mmw_1dsensing.o (.text.Mmwave_HwaRunAndGetPeaks)
+                  004174d8    0000016a     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : qspi.obj (.text.QSPI_readCmd)
+                  00417642    0000016a     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : queue.obj (.text.xQueueGenericSend)
+                  004177ac    00000004     libclang_rt.builtins.a : aeabi_memcpy.S.obj (.text.__aeabi_memcpy)
+                  004177b0    00000168     libc.a : e_sqrt.c.obj (.text.sqrt)
+                  00417918    00000168     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : tasks.obj (.text.xTaskIncrementTick)
+                  00417a80    00000164     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : edma.obj (.text.EDMA_unregisterIntr)
+                  00417be4    00000160                                                 : qspi.obj (.text.QSPI_writeCmd)
+                  00417d44    00000154     mmw_1dsensing.o (.text.CLI_task)
+                  00417e98    00000154     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : tasks.obj (.text.xTaskResumeAll)
+                  00417fec    00000152                                                  : queue.obj (.text.xQueueReceive)
+                  0041813e    00000142     mmw_1dsensing.o (.text.Mmwave_1DSensing)
+                  00418280    00000140     libc.a : s_floor.c.obj (.text.floor)
+                  004183c0    0000013a     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : timers.obj (.text.prvProcessReceivedCommands)
+                  004184fa    00000138                                                  : printf.obj (.text._ntoa_long_long)
+                  00418632    00000002     --HOLE-- [fill = 0]
+                  00418634    00000138     libc.a : strtol.c.obj (.text.strtol)
+                  0041876c    00000136     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : edma.obj (.text.EDMA_registerIntr)
+                  004188a2    00000002     --HOLE-- [fill = 0]
+                  004188a4    00000136     libclang_rt.builtins.a : divdf3.S.obj (.text.__divdf3)
+                  004189da    00000134     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : TimerP_rti.obj (.text.TimerP_setup)
+                  00418b0e    00000002     --HOLE-- [fill = 0]
+                  00418b10    00000132     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : edma.obj (.text.EDMA_allocResource)
+                  00418c42    0000012e     mmwavelink_m4.lib : rl_device.o (.text.rl_initErrorCheck)
+                  00418d70    0000012c     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : hwa.obj (.text.HWA_configRam)
+                  00418e9c    0000012c     mmw_1dsensing.o (.text.setupEdma0)
+                  00418fc8    00000128     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : soc_rcm.obj (.text.SOC_rcmGetClkSrcAndDivReg)
+                  004190f0    00000126     board.xwrL64xx.m4f.ti-arm-clang.debug.lib : flash_nor_qspi.obj (.text.Flash_norQspiWrite)
+                  00419216    00000122     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave.obj (.text.MMWave_factoryCalibConfig)
+                  00419338    0000011c                                                 : mmwave_link_common.obj (.text.MMWave_configLink)
+                  00419454    0000011c     libc.a : strtoul.c.obj (.text.strtoul)
+                  00419570    0000011c     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : tasks.obj (.text.vTaskDelete)
+                  0041968c    0000011a                                                  : tasks.obj (.text.xTaskPriorityInherit)
+                  004197a6    00000114     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : qspi.obj (.text.QSPI_programInstance)
+                  004198ba    00000114     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : printf.obj (.text._ntoa_long)
+                  004199ce    00000112     board.xwrL64xx.m4f.ti-arm-clang.debug.lib : flash_nor_qspi.obj (.text.Flash_norQspiReset)
+                  00419ae0    00000110     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : tasks.obj (.text.prvAddNewTaskToReadyList)
+                  00419bf0    0000010e                                                  : SysTickTimerP.obj (.text.SysTickTimerP_setup)
+                  00419cfe    00000002     --HOLE-- [fill = 0]
+                  00419d00    0000010c     libc.a : s_scalbn.c.obj (.text.scalbn)
+                  00419e0c    0000010a     board.xwrL64xx.m4f.ti-arm-clang.debug.lib : flash_nor_qspi.obj (.text.Flash_norQspiEraseSector)
+                  00419f16    0000010a     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave_link_common.obj (.text.MMWave_LinkInitCommon)
+                  0041a020    00000108     board.xwrL64xx.m4f.ti-arm-clang.debug.lib : flash_nor_qspi.obj (.text.Flash_norQspiErase)
+                  0041a128    00000106     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : qspi.obj (.text.QSPI_spiConfigWrite)
+                  0041a22e    00000106     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : HwiP_armv7m_handlers_freertos.obj (.text.hwi)
+                  0041a334    00000004     libc.a : exit.c.obj (.text:abort)
+                  0041a338    00000104            : s_round.c.obj (.text.round)
+                  0041a43c    00000102     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : tasks.obj (.text.prvInitialiseNewTask)
+                  0041a53e    00000002     --HOLE-- [fill = 0]
+                  0041a540    000000fc     libclang_rt.builtins.a : muldf3.S.obj (.text.__muldf3)
+                  0041a63c    000000fc     libc.a : memory.c.obj (.text.free)
+                  0041a738    000000fa     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave_fullcfg.obj (.text.MMWave_getChirpHandle)
+                  0041a832    000000f8                                                 : mmwave_fullcfg.obj (.text.MMWave_addChirp)
+                  0041a92a    000000f8     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : tasks.obj (.text.vTaskPriorityDisinheritAfterTimeout)
+                  0041aa22    000000f4     board.xwrL64xx.m4f.ti-arm-clang.debug.lib : flash_nor_qspi.obj (.text.Flash_norQspiSetProtocol)
+                  0041ab16    000000f4     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave.obj (.text.MMWave_init)
+                  0041ac0a    000000f4     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : qspi.obj (.text.QSPI_spiConfigRead)
+                  0041acfe    000000f4     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : tasks.obj (.text.prvAddCurrentTaskToDelayedList)
+                  0041adf2    000000ee     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave_fullcfg.obj (.text.MMWave_addProfile)
+                  0041aee0    000000e8     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : AddrTranslateP.obj (.text.AddrTranslateP_getLocalAddr)
+                  0041afc8    000000e8     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave.obj (.text.MMWave_open)
+                  0041b0b0    000000de     board.xwrL64xx.m4f.ti-arm-clang.debug.lib : flash_nor_qspi.obj (.text.Flash_norQspiSet4ByteAddrMode)
+                  0041b18e    000000de     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : uart_sci.obj (.text.UART_flushTxFifo)
+                  0041b26c    000000da                                                 : uart_sci.obj (.text.UART_writeInterrupt)
+                  0041b346    000000d8                                                 : hwa.obj (.text.HWA_paramDoneISR)
+                  0041b41e    000000d8     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave.obj (.text.MMWave_start)
+                  0041b4f6    000000d8     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : uart_sci.obj (.text.UART_writePolling)
+                  0041b5ce    000000d0     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : tasks.obj (.text.vTaskStartScheduler)
+                  0041b69e    000000ce     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : edma.obj (.text.EDMADisableChInShadowRegRegion)
+                  0041b76c    000000ce                                                 : soc_rcm.obj (.text.SOC_rcmSetPeripheralClock)
+                  0041b83a    000000ce     mmwavelink_m4.lib : rl_device.o (.text.rl_mmWaveLinkInit)
+                  0041b908    000000cc     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : edma.obj (.text.EDMAEnableChInShadowRegRegion)
+                  0041b9d4    000000cc     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave_link_common.obj (.text.MMWave_executeLink)
+                  0041baa0    000000cc     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : queue.obj (.text.prvCopyDataToQueue)
+                  0041bb6c    000000ca     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : hwa.obj (.text.HWA_getDriverAccess)
+                  0041bc36    00000002     --HOLE-- [fill = 0]
+                  0041bc38    000000c8     libc.a : s_cosf.c.obj (.text.cosf)
+                  0041bd00    000000c2     mmwavelink_m4.lib : rl_device.o (.text.rl_mmWaveDfpVerGet)
+                  0041bdc2    000000c0     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : edma.obj (.text.EDMAMapChToEvtQ)
+                  0041be82    000000c0     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave_fullcfg.obj (.text.MMWave_getChirpCfg)
+                  0041bf42    000000c0     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : printf.obj (.text._out_rev)
+                  0041c002    000000be                                                  : queue.obj (.text.xQueueGenericSendFromISR)
+                  0041c0c0    000000bc     ti_board_open_close.o (.text.Board_flashOpen)
+                  0041c17c    000000ba     lto36 (.text.Mmwave_populateDefaultChirpCfg)
+                  0041c236    00000002     --HOLE-- [fill = 0]
+                  0041c238    000000b8     lto36 (.text.buildHannWindowQ17)
+                  0041c2f0    000000b8     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : timers.obj (.text.prvSwitchTimerLists)
+                  0041c3a8    000000b6     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : edma.obj (.text.EDMAConfigureChannelRegion)
+                  0041c45e    000000b6     board.xwrL64xx.m4f.ti-arm-clang.debug.lib : flash.obj (.text.Flash_offsetToBlkPage)
+                  0041c514    000000b6     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : qspi_edma.obj (.text.QSPI_edmaChannelFree)
+                  0041c5ca    000000b6     ti_dpl_config.o (.text.TimerP_init)
+                  0041c680    000000b6     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : tasks.obj (.text.vTaskSwitchContext)
+                  0041c736    000000b4     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave_fullcfg.obj (.text.MMWave_getProfileHandle)
+                  0041c7ea    000000b4     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : soc_rcm.obj (.text.SOC_rcmGetPeripheralClock)
+                  0041c89e    000000b4     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : tasks.obj (.text.xTaskPriorityDisinherit)
+                  0041c952    000000b2                                                  : HeapP_internal.obj (.text.prvInsertBlockIntoFreeList)
+                  0041ca04    000000b2                                                  : queue.obj (.text.xQueueReceiveFromISR)
+                  0041cab6    000000b0     board.xwrL64xx.m4f.ti-arm-clang.debug.lib : flash_nor_qspi.obj (.text.Flash_norQspiWaitReady)
+                  0041cb66    000000b0     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : uart_sci.obj (.text.UART_init)
+                  0041cc16    00000002     --HOLE-- [fill = 0]
+                  0041cc18    000000b0     libclang_rt.builtins.a : udivmoddi4.S.obj (.text)
+                  0041ccc8    000000ae     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : queue.obj (.text.prvUnlockQueue)
+                  0041cd76    000000ae                                                  : queue.obj (.text.xQueueGiveFromISR)
+                  0041ce24    000000ac     lto36 (.text.Mmwave_EnChannelSetOffset)
+                  0041ced0    000000aa     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : edma.obj (.text.EDMA_close)
+                  0041cf7a    000000aa     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : tasks.obj (.text.xTaskRemoveFromEventList)
+                  0041d024    000000a8     ti_drivers_open_close.o (.text.Drivers_uartOpen)
+                  0041d0cc    000000a6     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : uart_sci_edma.obj (.text.UART_txEdmaIsrFxn)
+                  0041d172    000000a4     ti_drivers_open_close.o (.text.Drivers_edmaOpen)
+                  0041d216    000000a4     ti_drivers_open_close.o (.text.Drivers_qspiOpen)
+                  0041d2ba    000000a4     board.xwrL64xx.m4f.ti-arm-clang.debug.lib : flash_nor_qspi.obj (.text.Flash_norQspiWEL)
+                  0041d35e    000000a2     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : edma.obj (.text.EDMASetPaRAM)
+                  0041d400    000000a2     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : timers.obj (.text.prvCheckForValidListAndQueue)
+                  0041d4a2    000000a0     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : uart_sci_edma.obj (.text.UART_rxEdmaIsrFxn)
+                  0041d542    000000a0     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : HeapP_internal.obj (.text.prvHeapInit)
+                  0041d5e2    0000009e     board.xwrL64xx.m4f.ti-arm-clang.debug.lib : flash_nor_qspi.obj (.text.Flash_norQspiSetAddressBytes)
+                  0041d680    0000009e     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : queue.obj (.text.xQueueGenericReset)
+                  0041d71e    0000009c     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave.obj (.text.MMWave_config)
+                  0041d7ba    0000009c     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : qspi.obj (.text.QSPI_readData)
+                  0041d856    0000009c                                                 : qspi.obj (.text.QSPI_writeData)
+                  0041d8f2    00000002     --HOLE-- [fill = 0]
+                  0041d8f4    0000009c     libc.a : s_floorf.c.obj (.text.floorf)
+                  0041d990    0000009a     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : SemaphoreP_freertos.obj (.text.SemaphoreP_pend)
+                  0041da2a    0000009a                                                  : timers.obj (.text.prvProcessTimerOrBlockTask)
+                  0041dac4    0000009a                                                  : tasks.obj (.text.xTaskCheckForTimeOut)
+                  0041db5e    00000098     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave_fullcfg.obj (.text.MMWave_getProfileCfg)
+                  0041dbf6    00000094     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : qspi.obj (.text.QSPI_init)
+                  0041dc8a    00000094     mmw_1dsensing.o (.text.setupEdma1)
+                  0041dd1e    00000094     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : timers.obj (.text.xTimerGenericCommand)
+                  0041ddb2    00000092     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : edma.obj (.text.EDMAUnmapChToEvtQ)
+                  0041de44    00000092                                                 : soc_rcm.obj (.text.SOC_rcmEnableADPLLClock)
+                  0041ded6    00000092     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : SemaphoreP_freertos.obj (.text.SemaphoreP_constructBinary)
+                  0041df68    00000092                                                  : DebugP_freertos.obj (.text._DebugP_logZone)
+                  0041dffa    00000090     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : uart_sci.obj (.text.UART_writeCancelNoCB)
+                  0041e08a    0000008e     lto36 (.text.MmwDemo_ADCBufConfig)
+                  0041e118    0000008e     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : tasks.obj (.text.prvInitialiseTaskLists)
+                  0041e1a6    0000008c     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : edma.obj (.text.EDMADisableTransferRegion)
+                  0041e232    0000008c                                                 : edma.obj (.text.EDMAEnableTransferRegion)
+                  0041e2be    0000008c                                                 : edma.obj (.text.EDMA_init)
+                  0041e34a    0000008c     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave.obj (.text.MMWave_execute)
+                  0041e3d6    0000008c                                                 : mmwave_fullcfg.obj (.text.MMWave_getNumProfiles)
+                  0041e462    0000008a                                                 : mmwave.obj (.text.MMWave_getTemperatureReport)
+                  0041e4ec    0000008a     lto36 (.text.MmwDemo_calibRestore)
+                  0041e576    00000002     --HOLE-- [fill = 0]
+                  0041e578    00000088     mmw_1dsensing.o (.text.findLocalMaxima)
+                  0041e600    00000086     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : ClockP_freertos.obj (.text.ClockP_getTimeUsec)
+                  0041e686    00000086                                                  : timers.obj (.text.prvInsertTimerInActiveList)
+                  0041e70c    00000084     mmw_flash_cal.o (.text.mmwDemo_flashEraseOneSector)
+                  0041e790    00000080     ti_drivers_config.o (.text.Drivers_uartInit)
+                  0041e810    00000080     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : hwa.obj (.text.HWA_enable)
+                  0041e890    00000080     mmw_flash_cal.o (.text.mmwDemo_flashWrite)
+                  0041e910    0000007e     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave_fullcfg.obj (.text.MMWave_getNumChirps)
+                  0041e98e    0000007e     libc.a : s_roundf.c.obj (.text.roundf)
+                  0041ea0c    0000007c     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : DebugP_log.obj (.text._DebugP_assert)
+                  0041ea88    0000007c                                                  : tasks.obj (.text.prvGetExpectedIdleTime)
+                  0041eb04    0000007a                                                  : SemaphoreP_freertos.obj (.text.SemaphoreP_post)
+                  0041eb7e    00000002     --HOLE-- [fill = 0]
+                  0041eb80    00000078     lto36 (.text._chkmbc)
+                  0041ebf8    00000078     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : timers.obj (.text.xTimerCreateTimerTask)
+                  0041ec70    00000076     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : soc_rcm.obj (.text.SOC_rcmGetFreqLeafNode)
+                  0041ece6    00000076                                                 : uart_sci.obj (.text.UART_checkOpenParams)
+                  0041ed5c    00000074     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : ClockP_freertos.obj (.text.ClockP_usleep)
+                  0041edd0    00000074     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : edma.obj (.text.EDMACCPaRAMEntry_init)
+                  0041ee44    00000074     board.xwrL64xx.m4f.ti-arm-clang.debug.lib : flash_nor_qspi.obj (.text.Flash_norQspiOpen)
+                  0041eeb8    00000074     mmwavelink_m4.lib : rl_device.o (.text.rl_fecssDevPwrOn)
+                  0041ef2c    00000072     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : edma.obj (.text.EDMAClrMissEvtRegion)
+                  0041ef9e    00000072                                                 : qspi.obj (.text.QSPI_setPreScaler)
+                  0041f010    00000072     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : timers.obj (.text.prvProcessExpiredTimer)
+                  0041f082    00000072                                                  : tasks.obj (.text.xTaskCreateStatic)
+                  0041f0f4    0000006e                                                  : SemaphoreP_freertos.obj (.text.SemaphoreP_constructMutex)
+                  0041f162    00000002     --HOLE-- [fill = 0]
+                  0041f164    0000006e     libclang_rt.builtins.a : truncdfsf2.S.obj (.text.__truncdfsf2)
+                  0041f1d2    0000006c     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave_link_xWRLx4xx.obj (.text.MMWave_initLink)
+                  0041f23e    0000006c     libclang_rt.builtins.a : comparedf2.c.obj (.text.__gedf2)
+                  0041f2aa    0000006c                            : comparedf2.c.obj (.text.__ledf2)
+                  0041f316    0000006c     mmw_flash_cal.o (.text.mmwDemo_flashRead)
+                  0041f382    0000006a     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : qspi.obj (.text.QSPI_close)
+                  0041f3ec    0000006a     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : tasks.obj (.text.prvIdleTask)
+                  0041f456    0000006a                                                  : list.obj (.text.vListInsert)
+                  0041f4c0    00000068     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : edma.obj (.text.EDMA_getBaseAddr)
+                  0041f528    00000064                                                 : hwa.obj (.text.HWA_enableDoneInterrupt)
+                  0041f58c    00000064     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : queue.obj (.text.vQueueWaitForMessageRestricted)
+                  0041f5f0    00000064                                                  : port.obj (.text.xPortPendSVHandler)
+                  0041f654    00000062     board.xwrL64xx.m4f.ti-arm-clang.debug.lib : flash_nor_qspi.obj (.text.Flash_norQspiRead)
+                  0041f6b6    00000062                                               : flash.obj (.text.Flash_open)
+                  0041f718    00000062     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : hwa.obj (.text.HWA_allParamDoneISR)
+                  0041f77a    00000062                                                 : soc_rcm.obj (.text.SOC_rcmInsert16)
+                  0041f7dc    00000062     libclang_rt.builtins.a : aeabi_dcmp.S.obj (.text.__aeabi_dcmp)
+                  0041f83e    00000060     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : edma.obj (.text.EDMAFreeChannelRegion)
+                  0041f89e    00000002     --HOLE-- [fill = 0]
+                  0041f8a0    00000060     libsysbm.a : hostrename.c.obj (.text.HOSTrename)
+                  0041f900    00000060     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave_link_common.obj (.text.MMWave_startLink)
+                  0041f960    0000005e     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : port.obj (.text.pxPortInitialiseStack)
+                  0041f9be    0000005e                                                  : port.obj (.text.xPortStartScheduler)
+                  0041fa1c    0000005c     libsysbm.a : hostlseek.c.obj (.text.HOSTlseek)
+                  0041fa78    0000005c                : hostopen.c.obj (.text.HOSTopen)
+                  0041fad4    0000005c     ti_power_clock_config.o (.text.Module_clockSetFrequency)
+                  0041fb30    0000005a     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : gpio.obj (.text.GPIO_setDirMode)
+                  0041fb8a    0000005a                                                 : qspi.obj (.text.QSPI_writeConfigMode)
+                  0041fbe4    0000005a     ti_drivers_config.o (.text.System_init)
+                  0041fc3e    0000005a     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : tasks.obj (.text.prvCheckTasksWaitingTermination)
+                  0041fc98    00000058     board.xwrL64xx.m4f.ti-arm-clang.debug.lib : flash_nor_qspi.obj (.text.Flash_norQspiCmdRead)
+                  0041fcf0    00000058                                               : flash_nor_qspi.obj (.text.Flash_norQspiCmdWrite)
+                  0041fd48    00000058     libsysbm.a : hostread.c.obj (.text.HOSTread)
+                  0041fda0    00000058                : hostwrite.c.obj (.text.HOSTwrite)
+                  0041fdf8    00000058     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : soc.obj (.text.SOC_virtToPhy)
+                  0041fe50    00000056                                                 : edma.obj (.text.EDMA_getHandle)
+                  0041fea6    00000056     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave_listlib.obj (.text.MMWave_listCat)
+                  0041fefc    00000056     main.o (.text.main)
+                  0041ff52    00000054     mmw_1dsensing.o (.text.Hwa_CommonReConfig)
+                  0041ffa6    00000054     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : soc_rcm.obj (.text.SOC_rcmGetModuleClkDivVal)
+                  0041fffa    00000054     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : queue.obj (.text.vQueueUnregisterQueue)
+                  0042004e    00000052     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : edma.obj (.text.EDMAReadIntrStatusRegion)
+                  004200a0    00000052     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave.obj (.text.MMWave_decodeError)
+                  004200f2    00000052                                                 : mmwave_link_xWRLx4xx.obj (.text.MMWave_registerInterruptHandler)
+                  00420144    00000052     lto36 (.text.MmwDemo_calibSave)
+                  00420196    00000052     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : pinmux.obj (.text.Pinmux_config)
+                  004201e8    00000052                                                 : soc_rcm.obj (.text.SOC_rcmGetClkSrcFromClkSelVal)
+                  0042023a    00000052     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : queue.obj (.text.vQueueAddToRegistry)
+                  0042028c    00000052                                                  : queue.obj (.text.xQueueTakeMutexRecursive)
+                  004202de    00000050     ti_power_clock_config.o (.text.Module_clockEnable)
+                  0042032e    00000050     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : queue.obj (.text.xQueueGiveMutexRecursive)
+                  0042037e    0000004e     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : edma.obj (.text.EDMAClrEvtRegion)
+                  004203cc    0000004e                                                 : edma.obj (.text.EDMAClrIntrRegion)
+                  0042041a    0000004e                                                 : edma.obj (.text.EDMADisableDmaEvtRegion)
+                  00420468    0000004e                                                 : edma.obj (.text.EDMADisableEvtIntrRegion)
+                  004204b6    0000004e                                                 : edma.obj (.text.EDMAEnableDmaEvtRegion)
+                  00420504    0000004e                                                 : edma.obj (.text.EDMASetEvtRegion)
+                  00420552    0000004e     board.xwrL64xx.m4f.ti-arm-clang.debug.lib : flash_nor_qspi.obj (.text.Flash_norQspiSetOpCodeModeDummy)
+                  004205a0    0000004e     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : qspi.obj (.text.QSPI_getHandle)
+                  004205ee    0000004e     mmw_1dsensing.o (.text.mmwDemo_registerFrameStartInterrupt)
+                  0042063c    0000004e     mmw_1dsensing.o (.text.ripple_registerChirpAvailInterrupt)
+                  0042068a    0000004e     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : port.obj (.text.vPortTimerTickHandler)
+                  004206d8    0000004c     ti_board_open_close.o (.text.Board_flashClose)
+                  00420724    0000004c     ti_drivers_open_close.o (.text.Drivers_edmaClose)
+                  00420770    0000004c     ti_drivers_open_close.o (.text.Drivers_qspiClose)
+                  004207bc    0000004c     ti_drivers_open_close.o (.text.Drivers_uartClose)
+                  00420808    0000004c     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : edma.obj (.text.EDMAEnableEvtIntrRegion)
+                  00420854    0000004c                                                 : edma.obj (.text.EDMAMapQdmaChToPaRAM)
+                  004208a0    0000004c                                                 : hwa.obj (.text.HWA_releaseDriverAccess)
+                  004208ec    0000004c                                                 : qspi.obj (.text.QSPI_readMemMapMode)
+                  00420938    0000004c                                                 : uart_sci.obj (.text.UART_Params_init)
+                  00420984    0000004c                                                 : uart_sci.obj (.text.UART_getHandle)
+                  004209d0    0000004a                                                 : hwa.obj (.text.HWA_setSoftwareTrigger)
+                  00420a1a    0000004a                                                 : qspi.obj (.text.QSPI_intClear)
+                  00420a64    0000004a                                                 : qspi.obj (.text.QSPI_intDisable)
+                  00420aae    0000004a     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : tasks.obj (.text.vTaskDelay)
+                  00420af8    0000004a                                                  : queue.obj (.text.xQueueGenericCreateStatic)
+                  00420b42    0000004a                                                  : boot_armv7m.obj (.text:_c_int00)
+                  00420b8c    00000048     board.xwrL64xx.m4f.ti-arm-clang.debug.lib : flash.obj (.text.Flash_read)
+                  00420bd4    00000048                                               : flash.obj (.text.Flash_write)
+                  00420c1c    00000048     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : soc_rcm.obj (.text.SOC_rcmSetM4ClockSrc)
+                  00420c64    00000048     libclang_rt.builtins.a : fixdfsi.S.obj (.text.__fixdfsi)
+                  00420cac    00000048     mmwavelink_m4.lib : rl_device.o (.text.rl_fecssRfFactoryCal)
+                  00420cf4    00000048                       : rl_device.o (.text.rl_fecssRfRuntimeCal)
+                  00420d3c    00000048                       : rl_device.o (.text.rl_fecssRlRuntimeTxClpcCal)
+                  00420d84    00000048     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : list.obj (.text.uxListRemove)
+                  00420dcc    00000046     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave.obj (.text.MMWave_encodeError)
+                  00420e12    00000046                                                 : mmwave_osal.obj (.text.MMWave_osalSemCreate)
+                  00420e58    00000046     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : uart_sci.obj (.text.UART_rxChar)
+                  00420e9e    00000044     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave_listlib.obj (.text.MMWave_listAdd)
+                  00420ee2    00000044                                                 : mmwave_osal.obj (.text.MMWave_osalMutexCreate)
+                  00420f26    00000044     common_full.o (.text.Mmwave_ctrlTask)
+                  00420f6a    00000044     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : soc.obj (.text.SOC_controlModuleUnlockMMR)
+                  00420fae    00000044                                                 : soc_rcm.obj (.text.SOC_rcmExtract16)
+                  00420ff2    00000044                                                 : soc_rcm.obj (.text.SOC_rcmExtract8)
+                  00421036    00000044                                                 : soc_rcm.obj (.text.SOC_rcmMake16)
+                  0042107a    00000044                                                 : uart_sci.obj (.text.UART_txChar)
+                  004210be    00000002     --HOLE-- [fill = 0]
+                  004210c0    00000044     libclang_rt.builtins.a : fixunsdfsi.S.obj (.text.__fixunsdfsi)
+                  00421104    00000044     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : printf.obj (.text._strnlen_s)
+                  00421148    00000044                                                  : timers.obj (.text.prvSampleTimeNow)
+                  0042118c    00000042     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave_listlib.obj (.text.MMWave_listRemove)
+                  004211ce    00000042     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : qspi_edma.obj (.text.QSPI_edmaIsrFxn)
+                  00421210    00000042                                                 : soc_rcm.obj (.text.SOC_rcmGetXTALFrequency)
+                  00421252    00000042     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : queue.obj (.text.prvCopyDataFromQueue)
+                  00421294    00000040     lto36 (.text.EDMA_regionIsrFxn)
+                  004212d4    00000040     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : hwa.obj (.text.HWA_deleteInstance)
+                  00421314    00000040                                                 : power_xwrLx4xx.obj (.text.Power_idleFunc)
+                  00421354    00000040     libc.a : atoi.c.obj (.text.atoi)
+                  00421394    00000040     mmw_flash_cal.o (.text.mmwDemo_flashInit)
+                  004213d4    00000040     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : timers.obj (.text.prvGetNextExpireTime)
+                  00421414    0000003e                                                  : DebugP_uartLogWriter.obj (.text.DebugP_uartLogWriterPutChar)
+                  00421452    0000003e     board.xwrL64xx.m4f.ti-arm-clang.debug.lib : flash.obj (.text.Flash_eraseBlk)
+                  00421490    0000003e     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : qspi.obj (.text.QSPI_waitIdle)
+                  004214ce    0000003e     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : queue.obj (.text.prvInitialiseNewQueue)
+                  0042150c    0000003e     mmwavelink_m4.lib : rl_device.o (.text.rl_fecssDevClockCtrl)
+                  0042154a    0000003e                       : rl_device.o (.text.rl_fecssDevRdifCtrl)
+                  00421588    0000003e                       : rl_device.o (.text.rl_fecssRfFactoryCalDataSet)
+                  004215c6    0000003e                       : rl_device.o (.text.rl_fecssRfPwrOnOff)
+                  00421604    0000003e                       : rl_device.o (.text.rl_fecssRfRxTxCalDataGet)
+                  00421642    0000003e                       : rl_device.o (.text.rl_fecssRfRxTxCalDataSet)
+                  00421680    0000003e                       : rl_device.o (.text.rl_fecssTempMeasCfg)
+                  004216be    0000003e                       : rl_device.o (.text.rl_fecssTempMeasTrig)
+                  004216fc    0000003e                       : rl_sensor.o (.text.rl_sensChirpProfComnCfg)
+                  0042173a    0000003e                       : rl_sensor.o (.text.rl_sensChirpProfTimeCfg)
+                  00421778    0000003e                       : rl_sensor.o (.text.rl_sensDynPwrSaveDis)
+                  004217b6    0000003e                       : rl_sensor.o (.text.rl_sensFrameCfg)
+                  004217f4    0000003e                       : rl_sensor.o (.text.rl_sensSensorStart)
+                  00421832    0000003e     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : power_xwrLx4xx_freertos.obj (.text.vPortSuppressTicksAndSleep)
+                  00421870    0000003c     libsysbm.a : hostunlink.c.obj (.text.HOSTunlink)
+                  004218ac    0000003c     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : HeapP_freertos.obj (.text.HeapP_construct)
+                  004218e8    0000003c                                                  : tasks.obj (.text.prvDeleteTCB)
+                  00421924    0000003c                                                  : tasks.obj (.text.prvResetNextTaskUnblockTime)
+                  00421960    0000003a     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : soc.obj (.text.SOC_controlModuleLockMMR)
+                  0042199a    0000003a     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : printf.obj (.text._atoi)
+                  004219d4    0000003a                                                  : list.obj (.text.vListInsertEnd)
+                  00421a0e    00000038     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : qspi.obj (.text.CSL_REG32_FINS_RAW)
+                  00421a46    00000038                                                 : soc_rcm.obj (.text.CSL_REG32_FINS_RAW)
+                  00421a7e    00000038     lto36 (.text.CSL_REG32_FINS_RAW)
+                  00421ab6    00000038     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : edma.obj (.text.EDMAQdmaClrMissEvtRegion)
+                  00421aee    00000002     --HOLE-- [fill = 0]
+                  00421af0    00000038     libsysbm.a : hostclose.c.obj (.text.HOSTclose)
+                  00421b28    00000038     common_full.o (.text.Mmwave_populateDefaultOpenCfg)
+                  00421b60    00000038     libclang_rt.builtins.a : extendsfdf2.S.obj (.text.__extendsfdf2)
+                  00421b98    00000038     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : tasks.obj (.text.xTaskGetSchedulerState)
+                  00421bd0    00000038     libc.a : autoinit.c.obj (.text:__TI_auto_init_nobinit_nopinit)
+                  00421c08    00000036     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : edma.obj (.text.EDMA_getRegionId)
+                  00421c3e    00000036                                                 : uart_sci.obj (.text.UART_checkTransaction)
+                  00421c74    00000036     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : tasks.obj (.text.vTaskPlaceOnEventListRestricted)
+                  00421caa    00000002     --HOLE-- [fill = 0]
+                  00421cac    00000034     libsysbm.a : trgmsg.c.obj (.text.__TI_writemsg)
+                  00421ce0    00000032     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : ClockP_freertos.obj (.text.ClockP_timerTickIsr)
+                  00421d12    00000032     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : edma.obj (.text.HW_WR_FIELD32_RAW)
+                  00421d44    00000032     mmw_1dsensing.o (.text.UserLed_init)
+                  00421d76    00000032     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : queue.obj (.text.xQueueCreateMutexStatic)
+                  00421da8    00000030     board.xwrL64xx.m4f.ti-arm-clang.debug.lib : flash.obj (.text.Flash_close)
+                  00421dd8    00000030     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : gpio.obj (.text.GPIO_pinWriteHigh)
+                  00421e08    00000030                                                 : gpio.obj (.text.GPIO_pinWriteLow)
+                  00421e38    00000030                                                 : qspi.obj (.text.QSPI_setReadCmd)
+                  00421e68    00000030                                                 : qspi.obj (.text.QSPI_setWriteCmd)
+                  00421e98    00000030     libsysbm.a : trgmsg.c.obj (.text.__TI_readmsg)
+                  00421ec8    00000030     libclang_rt.builtins.a : comparedf2.c.obj (.text.__unorddf2)
+                  00421ef8    00000030     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : port.obj (.text.prvPortStartFirstTask)
+                  00421f28    00000030     libc.a : sscanf.c.obj (.text.sscanf)
+                  00421f58    00000030     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : port.obj (.text.vPortEnterCritical)
+                  00421f88    0000002e     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : qspi_edma.obj (.text.QSPI_EdmaParams_init)
+                  00421fb6    0000002e                                                 : qspi.obj (.text.QSPI_readCmdParams_init)
+                  00421fe4    0000002e                                                 : qspi.obj (.text.QSPI_writeCmdParams_init)
+                  00422012    0000002e     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : TimerP_rti.obj (.text.TimerP_Params_init)
+                  00422040    0000002e     libclang_rt.builtins.a : floatsidf.S.obj (.text.__floatsidf)
+                  0042206e    0000002e     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : printf.obj (.text._is_digit)
+                  0042209c    0000002e                                                  : queue.obj (.text.prvIsQueueFull)
+                  004220ca    0000002e                                                  : list.obj (.text.vListInitialise)
+                  004220f8    0000002c                                                  : DebugP_log.obj (.text.DebugP_logZoneEnable)
+                  00422124    0000002c     ti_dpl_config.o (.text.Dpl_init)
+                  00422150    0000002c     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave_osal.obj (.text.MMWave_osalMutexLock)
+                  0042217c    0000002c                                                 : mmwave_osal.obj (.text.MMWave_osalSemWait)
+                  004221a8    0000002c     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : qspi.obj (.text.QSPI_setAddressByteCount)
+                  004221d4    0000002c                                                 : qspi.obj (.text.QSPI_setDummyBitCount)
+                  00422200    0000002c                                                 : qspi.obj (.text.QSPI_setRxLines)
+                  0042222c    0000002c                                                 : qspi.obj (.text.QSPI_transaction_init)
+                  00422258    0000002c     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : SysTickTimerP.obj (.text.SysTickTimerP_Params_init)
+                  00422284    0000002c                                                  : TaskP_freertos.obj (.text.TaskP_Params_init)
+                  004222b0    0000002c     utils.xwrL64xx.m4f.ti-arm-clang.debug.lib : mathutils.obj (.text.mathUtils_ceilLog2)
+                  004222dc    0000002c     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : queue.obj (.text.prvInitialiseMutex)
+                  00422308    0000002c                                                  : tasks.obj (.text.pvTaskIncrementMutexHeldCount)
+                  00422334    0000002c                                                  : port.obj (.text.vApplicationGetIdleTaskMemory)
+                  00422360    0000002c                                                  : port.obj (.text.vApplicationGetTimerTaskMemory)
+                  0042238c    0000002a     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : qspi.obj (.text.QSPI_setMemAddrSpace)
+                  004223b6    0000002a                                                 : soc_rcm.obj (.text.SOC_getEfusePgVersion)
+                  004223e0    0000002a                                                 : soc_rcm.obj (.text.SOC_rcmGetPeripheralClockFrequency)
+                  0042240a    0000002a     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : DebugP_uartLogWriter.obj (.text.UART_Transaction_init)
+                  00422434    0000002a     lto36 (.text.UART_Transaction_init)
+                  0042245e    0000002a     mmw_1dsensing.o (.text.setupEdma2)
+                  00422488    00000028     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : soc_rcm.obj (.text.SOC_isDeviceAOP)
+                  004224b0    00000028     lto36 (.text.free_list_insert)
+                  004224d8    00000028     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : queue.obj (.text.prvIsQueueEmpty)
+                  00422500    00000028                                                  : queue.obj (.text.vQueueDelete)
+                  00422528    00000028                                                  : printf.obj (.text.vprintf_)
+                  00422550    00000026     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : edma.obj (.text.EDMADisableQdmaEvtRegion)
+                  00422576    00000026                                                 : edma.obj (.text.EDMAEnableQdmaEvtRegion)
+                  0042259c    00000026                                                 : edma.obj (.text.EDMAGetIntrStatusRegion)
+                  004225c2    00000026                                                 : edma.obj (.text.EDMAIntrStatusHighGetRegion)
+                  004225e8    00000026                                                 : edma.obj (.text.EDMA_validateIntrObject)
+                  0042260e    00000026     mmw_1dsensing.o (.text.mmw_UartWrite)
+                  00422634    00000026     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : queue.obj (.text.prvGetDisinheritPriorityAfterTimeout)
+                  0042265a    00000026                                                  : port.obj (.text.prvTaskExitError)
+                  00422680    00000026                                                  : HeapP_internal.obj (.text.vHeapCreateStatic)
+                  004226a6    00000026                                                  : port.obj (.text.vPortExitCritical)
+                  004226cc    00000026                                                  : tasks.obj (.text.vTaskPlaceOnEventList)
+                  004226f2    00000024                                                  : HwiP_armv7m.obj (.text.HwiP_inISR)
+                  00422716    00000024                                                  : DebugP_log.obj (.text._DebugP_assertNoLog)
+                  0042273a    00000024                                                  : printf.obj (.text._out_char)
+                  0042275e    00000024                                                  : boot_armv7m.obj (.text._system_pre_init)
+                  00422782    00000024     lto36 (.text.mmwDemoFrameStartISR)
+                  004227a6    00000024     lto36 (.text.ripple_chirpAvailInterrupCallBackFunc)
+                  004227ca    00000006     --HOLE-- [fill = 0]
+                  004227d0    00000024     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : port.obj (.text.vPortSVCHandler)
+                  004227f4    00000024                                                  : tasks.obj (.text.vTaskInternalSetTimeOutState)
+                  00422818    00000022     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : edma.obj (.text.EDMAChannelToParamMap)
+                  0042283a    00000022                                                 : soc_rcm.obj (.text.SOC_rcmGetFixedRootClkFout)
+                  0042285c    00000022     libc.a : memcmp.c.obj (.text.memcmp)
+                  0042287e    00000022     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : boot_armv7m.obj (.text.stack_init)
+                  004228a0    00000020                                                  : ClockP_freertos.obj (.text.ClockP_usecToTicks)
+                  004228c0    00000020     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : hwa.obj (.text.HWA_doReset)
+                  004228e0    00000020     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : HeapP_freertos.obj (.text.HeapP_alloc)
+                  00422900    00000020     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave_link_xWRLx4xx.obj (.text.MMWave_SysDelay)
+                  00422920    00000020     libclang_rt.builtins.a : floatunsidf.S.obj (.text.__floatunsidf)
+                  00422940    00000020     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : heap_3.obj (.text.vPortFree)
+                  00422960    0000001e     ti_dpl_config.o (.text.TimerP_isr0)
+                  0042297e    0000001e     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : timers.obj (.text.prvTimerTask)
+                  0042299c    0000001c     ti_board_open_close.o (.text.Board_driversOpen)
+                  004229b8    0000001c     lto36 (.text.HWAFFT_doneCallback)
+                  004229d4    0000001c     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : soc.obj (.text.SOC_moduleClockEnable)
+                  004229f0    0000001c     lto36 (.text.UserLed_off)
+                  00422a0c    0000001c     lto36 (.text.UserLed_on)
+                  00422a28    0000001c     lto36 (.text.free_list_remove)
+                  00422a44    0000001a     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : soc.obj (.text.SOC_clocksEnable)
+                  00422a5e    0000001a                                                 : soc.obj (.text.SOC_moduleSetClockFrequency)
+                  00422a78    0000001a     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : SysTickTimerP.obj (.text.SysTickTimerP_start)
+                  00422a92    0000001a                                                  : SysTickTimerP.obj (.text.SysTickTimerP_stop)
+                  00422aac    00000018     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : edma.obj (.text.EDMA_isInterruptEnabled)
+                  00422ac4    00000018     common_full.o (.text.Mmwave_populateDefaultCalibrationCfg)
+                  00422adc    00000018     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : qspi.obj (.text.QSPI_isr)
+                  00422af4    00000018     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : TaskP_freertos.obj (.text.TaskP_yield)
+                  00422b0c    00000016     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : edma.obj (.text.EDMA_allocDmaChannel)
+                  00422b22    00000016                                                 : edma.obj (.text.EDMA_allocParam)
+                  00422b38    00000016                                                 : edma.obj (.text.EDMA_allocTcc)
+                  00422b4e    00000016                                                 : edma.obj (.text.EDMA_freeDmaChannel)
+                  00422b64    00000016                                                 : edma.obj (.text.EDMA_freeParam)
+                  00422b7a    00000016                                                 : edma.obj (.text.EDMA_freeTcc)
+                  00422b90    00000016     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave_link_xWRLx4xx.obj (.text.MMWave_deregisterInterruptHandler)
+                  00422ba6    00000016                                                 : mmwave_link_xWRLx4xx.obj (.text.MMWave_maskHostIRQ)
+                  00422bbc    00000016                                                 : mmwave_osal.obj (.text.MMWave_osalMutexDelete)
+                  00422bd2    00000016                                                 : mmwave_osal.obj (.text.MMWave_osalSemDelete)
+                  00422be8    00000016                                                 : mmwave_link_xWRLx4xx.obj (.text.MMWave_unmaskHostIRQ)
+                  00422bfe    00000016     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : SemaphoreP_freertos.obj (.text.SemaphoreP_destruct)
+                  00422c14    00000016                                                  : TimerP_rti.obj (.text.TimerP_stop)
+                  00422c2a    00000016     main.o (.text.freertos_main)
+                  00422c40    00000014     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : DebugP_uartLogWriter.obj (.text.DebugP_uartSetDrvIndex)
+                  00422c54    00000014     ti_drivers_open_close.o (.text.Drivers_open)
+                  00422c68    00000014     board.xwrL64xx.m4f.ti-arm-clang.debug.lib : flash_nor_qspi.obj (.text.Flash_norQspiClose)
+                  00422c7c    00000014     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : soc_rcm.obj (.text.SOC_rcmGetModuleClkDivFromRegVal)
+                  00422c90    00000014     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : TimerP_rti.obj (.text.TimerP_clearOverflowInt)
+                  00422ca4    00000014     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : uart_sci.obj (.text.UART_txIntrEnable)
+                  00422cb8    00000014     libclang_rt.builtins.a : aeabi_uldivmod.S.obj (.text.__aeabi_uldivmod)
+                  00422ccc    00000014     lto36 (.text._inpchar)
+                  00422ce0    00000014     ti_dpl_config.o (.text.putchar_)
+                  00422cf4    00000014     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : port.obj (.text.vPortEnableVFP)
+                  00422d08    00000014                                                  : tasks.obj (.text.xTaskGetCurrentTaskHandle)
+                  00422d1c    00000014                                                  : tasks.obj (.text.xTaskGetTickCount)
+                  00422d30    00000012     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : gpio.obj (.text.GPIO_moduleEnable)
+                  00422d42    00000012     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave_osal.obj (.text.MMWave_osalMutexUnlock)
+                  00422d54    00000012                                                 : mmwave_osal.obj (.text.MMWave_osalSemSignal)
+                  00422d66    00000012     ti_pinmux_config.o (.text.Pinmux_init)
+                  00422d78    00000012     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : SysTickTimerP.obj (.text.SysTickTimerP_getCount)
+                  00422d8a    00000012                                                  : SysTickTimerP.obj (.text.SysTickTimerP_getReloadCount)
+                  00422d9c    00000012     utils.xwrL64xx.m4f.ti-arm-clang.debug.lib : mathutils.obj (.text.mathUtils_floorLog2)
+                  00422dae    00000012     libc.a : memcpy_t2.S.obj (.text:TI_memcpy_small)
+                  00422dc0    00000010     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : gpio.obj (.text.CSL_REG32_WR_RAW)
+                  00422dd0    00000010                                                 : pinmux.obj (.text.CSL_REG32_WR_RAW)
+                  00422de0    00000010                                                 : qspi.obj (.text.CSL_REG32_WR_RAW)
+                  00422df0    00000010                                                 : soc.obj (.text.CSL_REG32_WR_RAW)
+                  00422e00    00000010                                                 : soc_rcm.obj (.text.CSL_REG32_WR_RAW)
+                  00422e10    00000010     lto36 (.text.CSL_REG32_WR_RAW)
+                  00422e20    00000010     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : ClockP_freertos.obj (.text.ClockP_sleepTicks)
+                  00422e30    00000010     ti_drivers_open_close.o (.text.Drivers_close)
+                  00422e40    00000010     ti_drivers_open_close.o (.text.Drivers_gpioOpen)
+                  00422e50    00000010     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : edma.obj (.text.HW_RD_REG32_RAW)
+                  00422e60    00000010                                                 : soc_rcm.obj (.text.HW_RD_REG32_RAW)
+                  00422e70    00000010                                                 : edma.obj (.text.HW_WR_REG32_RAW)
+                  00422e80    00000010                                                 : hwa.obj (.text.HW_WR_REG32_RAW)
+                  00422e90    00000010                                                 : soc_rcm.obj (.text.HW_WR_REG32_RAW)
+                  00422ea0    00000010     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave_link_xWRLx4xx.obj (.text.MMWave_ExitCriticalRegion)
+                  00422eb0    00000010     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : uart_sci_edma.obj (.text.UART_disableTxDma)
+                  00422ec0    00000010                                                 : uart_sci_edma.obj (.text.UART_enableTxDma)
+                  00422ed0    00000010                                                 : uart_sci.obj (.text.UART_isRxIntrEnabled)
+                  00422ee0    00000010                                                 : uart_sci.obj (.text.UART_isTxIntrEnabled)
+                  00422ef0    00000010                                                 : uart_sci.obj (.text.UART_isTxRdy)
+                  00422f00    00000010                                                 : uart_sci.obj (.text.UART_rxIntrDisable)
+                  00422f10    00000010                                                 : uart_sci.obj (.text.UART_txIntrDisable)
+                  00422f20    00000010     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : printf.obj (.text._out_null)
+                  00422f30    00000010     libc.a : s_lroundf.c.obj (.text.lroundf)
+                  00422f40    00000010     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : tasks.obj (.text.vTaskSuspendAll)
+                  00422f50    0000000e                                                  : ClockP_freertos_m4.obj (.text.ClockP_getTimerCount)
+                  00422f5e    0000000e     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave.obj (.text.MMWave_decodeErrorLevel)
+                  00422f6c    0000000e     lto36 (.text.strcpy)
+                  00422f7a    0000000e     lto36 (.text.strlen)
+                  00422f88    0000000e     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : list.obj (.text.vListInitialiseItem)
+                  00422f96    0000000e                                                  : tasks.obj (.text.vTaskMissedYield)
+                  00422fa4    0000000e     libc.a : memset_t2.S.obj (.text:TI_memset_small)
+                  00422fb2    0000000c     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : gpio.obj (.text.CSL_REG32_RD_RAW)
+                  00422fbe    0000000c                                                 : qspi.obj (.text.CSL_REG32_RD_RAW)
+                  00422fca    0000000c                                                 : soc_rcm.obj (.text.CSL_REG32_RD_RAW)
+                  00422fd6    0000000c     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : SysTickTimerP.obj (.text.CSL_REG32_RD_RAW)
+                  00422fe2    0000000c     lto36 (.text.CSL_REG32_RD_RAW)
+                  00422fee    0000000c     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : CacheP_null.obj (.text.CacheP_inv)
+                  00422ffa    0000000c                                                  : CacheP_null.obj (.text.CacheP_wb)
+                  00423006    0000000c     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave_link_xWRLx4xx.obj (.text.MMWave_EnterCriticalRegion)
+                  00423012    0000000c                                                 : mmwave_listlib.obj (.text.MMWave_listGetHead)
+                  0042301e    0000000c                                                 : mmwave_listlib.obj (.text.MMWave_listGetNext)
+                  0042302a    0000000c     ti_power_clock_config.o (.text.PowerClock_init)
+                  00423036    00000008     ti_board_open_close.o (.text.Board_driversClose)
+                  0042303e    00000008     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : ClockP_freertos.obj (.text.ClockP_getTicks)
+                  00423046    00000008                                                  : ClockP_freertos_m4.obj (.text.ClockP_timerClearOverflowInt)
+                  0042304e    00000008     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : soc_rcm.obj (.text.SOC_rcmGetBaseAddressAPPRCM)
+                  00423056    00000008                                                 : soc_rcm.obj (.text.SOC_rcmGetBaseAddressTOPEFUSE)
+                  0042305e    00000002     --HOLE-- [fill = 0]
+                  00423060    00000008     libc.a : aeabi_portable.c.obj (.text.__aeabi_errno_addr)
+                  00423068    00000008     libclang_rt.builtins.a : aeabi_memset.S.obj (.text.__aeabi_memclr)
+                  00423070    00000008     lto36 (.text._uninpchar)
+                  00423078    00000008     ti_dpl_config.o (.text.boot)
+
+.rodata    0    00423080    00001f1c     
+                  00423080    00000101     libc.a : aeabi_ctype.S.obj (.rodata:__aeabi_ctype_table_)
+                  00423181    00000007     lto36 (.rodata._sproc_int.flit)
+                  00423188    00000080     lto36 (.rodata.digits)
+                  00423208    00000063     lto36 (.rodata.str1.14833258459409384631)
+                  0042326b    0000005c     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : ClockP_freertos_m4.obj (.rodata.str1.93527999352055272301)
+                  004232c7    00000057     lto36 (.rodata.str1.32687426907603582171)
+                  0042331e    00000054     lto36 (.rodata.str1.23568350703348458781)
+                  00423372    00000053     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : hwa.obj (.rodata.str1.10046696104999493911)
+                  004233c5    00000051     lto36 (.rodata.str1.147598134724303681951)
+                  00423416    00000002     lto36 (.rodata.str1.123635217581089508451)
+                  00423418    00000050     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : printf.obj (.rodata._ftoa.pow10)
+                  00423468    00000050     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave.obj (.rodata.str1.135056000617655668751)
+                  004234b8    0000004e     lto36 (.rodata.str1.28012146895307046011)
+                  00423506    0000004e     lto36 (.rodata.str1.88582132264426934821)
+                  00423554    0000004d     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave_link_common.obj (.rodata.str1.131472383417583184211)
+                  004235a1    0000004b     lto36 (.rodata.str1.57139980672290740541)
+                  004235ec    00000049     lto36 (.rodata.str1.36664755463416955871)
+                  00423635    00000003     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : hwa.obj (.rodata.str1.78384956701662013721)
+                  00423638    00000048     lto36 (.rodata.powerof10)
+                  00423680    00000047     lto36 (.rodata.str1.106431969144546800461)
+                  004236c7    00000047     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : HeapP_internal.obj (.rodata.str1.14492926327145679711)
+                  0042370e    00000047                                                  : TaskP_freertos.obj (.rodata.str1.63952001930204192471)
+                  00423755    00000046     lto36 (.rodata.str1.25650458733841773091)
+                  0042379b    00000046     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave_link_common.obj (.rodata.str1.3746495476238893441)
+                  004237e1    00000045     lto36 (.rodata.str1.116984899313430015651)
+                  00423826    00000045     lto36 (.rodata.str1.83712365555092623811)
+                  0042386b    00000042     lto36 (.rodata.str1.124968792270992340161)
+                  004238ad    00000042     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave_link_common.obj (.rodata.str1.145712523402254757961)
+                  004238ef    00000042     lto36 (.rodata.str1.159056885918793290301)
+                  00423931    00000042     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave_link_common.obj (.rodata.str1.182566748229507064011)
+                  00423973    00000042     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : HeapP_internal.obj (.rodata.str1.29358471772075290041)
+                  004239b5    00000040                                                  : TaskP_freertos.obj (.rodata.str1.118038048322696227751)
+                  004239f5    00000040     lto36 (.rodata.str1.7972489119393124271)
+                  00423a35    0000003f     lto36 (.rodata.str1.137856701171627242281)
+                  00423a74    0000003f     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave_link_common.obj (.rodata.str1.45995489259636872591)
+                  00423ab3    0000003f                                                 : mmwave_link_common.obj (.rodata.str1.95633389495143423201)
+                  00423af2    0000003e     lto36 (.rodata.str1.154339388819645469141)
+                  00423b30    0000003d     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave_link_common.obj (.rodata.str1.108239251897802622521)
+                  00423b6d    0000003d     lto36 (.rodata.str1.26416226544422109281)
+                  00423baa    0000003d     lto36 (.rodata.str1.31049459762468917881)
+                  00423be7    0000003d     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave_link_common.obj (.rodata.str1.84582364245452780821)
+                  00423c24    0000003c                                                 : mmwave_link_common.obj (.rodata.str1.110970753503686260441)
+                  00423c60    0000003c                                                 : mmwave_link_common.obj (.rodata.str1.124861646950279782931)
+                  00423c9c    0000003c                                                 : mmwave_link_common.obj (.rodata.str1.51990471603059290731)
+                  00423cd8    0000003c                                                 : mmwave_link_common.obj (.rodata.str1.69160443919749921471)
+                  00423d14    0000003b     lto36 (.rodata.str1.103357287920825972061)
+                  00423d4f    0000003b     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : hwa.obj (.rodata.str1.16429509581582831281)
+                  00423d8a    0000003b     lto36 (.rodata.str1.97107312844736357651)
+                  00423dc5    0000003a     lto36 (.rodata.str1.61877896563166298661)
+                  00423dff    00000039     lto36 (.rodata.str1.5626238901476750971)
+                  00423e38    00000039     lto36 (.rodata.str1.97152138901229141401)
+                  00423e71    00000037     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : SemaphoreP_freertos.obj (.rodata.str1.101306302737560956511)
+                  00423ea8    00000037     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave_fullcfg.obj (.rodata.str1.25933196895083554371)
+                  00423edf    00000036     lto36 (.rodata.str1.67001864348271901671)
+                  00423f15    00000036     lto36 (.rodata.str1.74145589048364294301)
+                  00423f4b    00000035     lto36 (.rodata.str1.161126620364538230801)
+                  00423f80    00000035     lto36 (.rodata.str1.177411156745368583431)
+                  00423fb5    00000035     lto36 (.rodata.str1.54178327749902765911)
+                  00423fea    00000035     lto36 (.rodata.str1.84686865021218179791)
+                  0042401f    00000033     lto36 (.rodata.str1.127253687581196405141)
+                  00424052    00000031     lto36 (.rodata.str1.40280419699653362961)
+                  00424083    00000031     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : HeapP_internal.obj (.rodata.str1.93709885423531533851)
+                  004240b4    0000002e     lto36 (.rodata.str1.37784489525352130201)
+                  004240e2    0000002d     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : TaskP_freertos.obj (.rodata.str1.152913673889732191091)
+                  0042410f    0000002d     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave_link_common.obj (.rodata.str1.19081546733048920471)
+                  0042413c    0000002c     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : HeapP_freertos.obj (.rodata.str1.58440133463682020491)
+                  00424168    0000002b     lto36 (.rodata.str1.106917775294278736301)
+                  00424193    0000002a     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : TaskP_freertos.obj (.rodata.str1.137963562709358036271)
+                  004241bd    0000002a                                                  : DebugP_log.obj (.rodata.str1.83863751503234361091)
+                  004241e7    00000029     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave_link_common.obj (.rodata.str1.134882977647291042511)
+                  00424210    00000029                                                 : mmwave_fullcfg.obj (.rodata.str1.13521778233418652361)
+                  00424239    00000029                                                 : mmwave_link_common.obj (.rodata.str1.17146217862090222941)
+                  00424262    00000029                                                 : mmwave_link_xWRLx4xx.obj (.rodata.str1.86429577646686442771)
+                  0042428b    00000028     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : SysTickTimerP.obj (.rodata.str1.132229217866366624301)
+                  004242b3    00000028     lto36 (.rodata.str1.75547739000071790311)
+                  004242db    00000027     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave.obj (.rodata.str1.58511699200455819071)
+                  00424302    00000027                                                 : mmwave_fullcfg.obj (.rodata.str1.60883298767223821051)
+                  00424329    00000026     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : ClockP_freertos_m4.obj (.rodata.str1.155599933748343169311)
+                  0042434f    00000026     lto36 (.rodata.str1.46759749114033574111)
+                  00424375    00000026     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : HeapP_internal.obj (.rodata.str1.57495470182231764341)
+                  0042439b    00000025     lto36 (.rodata.str1.63900449626108581001)
+                  004243c0    00000024     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : edma.obj (.rodata.str1.76418684701105564031)
+                  004243e4    00000022     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave_link_common.obj (.rodata.str1.126474305214701980561)
+                  00424406    00000022                                                 : mmwave_link_common.obj (.rodata.str1.17484261792804088971)
+                  00424428    00000022     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : TimerP_rti.obj (.rodata.str1.183751250849585402871)
+                  0042444a    00000022                                                  : ClockP_freertos_m4.obj (.rodata.str1.28494904843492979541)
+                  0042446c    00000022     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : hwa.obj (.rodata.str1.95115816398725402471)
+                  0042448e    00000021     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : SemaphoreP_freertos.obj (.rodata.str1.58153449447620416071)
+                  004244af    00000021                                                  : SysTickTimerP.obj (.rodata.str1.88473769475384572821)
+                  004244d0    00000020     lto36 (.rodata.str1.162980965232183971101)
+                  004244f0    00000020     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : ClockP_freertos_m4.obj (.rodata.str1.175475718105184423191)
+                  00424510    00000020     lto36 (.rodata.str1.29677958316637403031)
+                  00424530    0000001e     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : ClockP_freertos_m4.obj (.rodata.str1.95418503957988924921)
+                  0042454e    0000001d                                                  : TimerP_rti.obj (.rodata.str1.10649339995674681421)
+                  0042456b    0000001d     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : qspi.obj (.rodata.str1.135910412420766670741)
+                  00424588    0000001d     lto36 (.rodata.str1.64000231107572834791)
+                  004245a5    0000001c     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : ClockP_freertos_m4.obj (.rodata.str1.137153928244774444421)
+                  004245c1    0000001c     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave_fullcfg.obj (.rodata.str1.14931778690664611501)
+                  004245dd    0000001c                                                 : mmwave.obj (.rodata.str1.178598906955715180121)
+                  004245f9    0000001c     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : TaskP_freertos.obj (.rodata.str1.20488114849095230911)
+                  00424615    0000001c     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : soc_rcm.obj (.rodata.str1.56477286324532805231)
+                  00424631    0000001c     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : HeapP_freertos.obj (.rodata.str1.73216465170441265411)
+                  0042464d    0000001b                                                  : TimerP_rti.obj (.rodata.str1.173554094149329783161)
+                  00424668    0000001b                                                  : SysTickTimerP.obj (.rodata.str1.49371646234269088851)
+                  00424683    0000001b                                                  : SemaphoreP_freertos.obj (.rodata.str1.54880761511891225261)
+                  0042469e    0000001a     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : edma.obj (.rodata.str1.100996213821086933721)
+                  004246b8    0000001a     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : SemaphoreP_freertos.obj (.rodata.str1.113239132686834773161)
+                  004246d2    0000001a     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : soc_rcm.obj (.rodata.str1.13846211276285849311)
+                  004246ec    0000001a                                                 : qspi_edma.obj (.rodata.str1.143677181573357729111)
+                  00424706    0000001a     lto36 (.rodata.str1.144113797053045165781)
+                  00424720    0000001a     lto36 (.rodata.str1.150942574685962726781)
+                  0042473a    0000001a     lto36 (.rodata.str1.182283576092706702091)
+                  00424754    0000001a     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : qspi_edma.obj (.rodata.str1.31994798867268193021)
+                  0042476e    0000001a                                                 : soc_rcm.obj (.rodata.str1.52576848066905547631)
+                  00424788    0000001a                                                 : soc_rcm.obj (.rodata.str1.73573858413138203341)
+                  004247a2    0000001a     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave.obj (.rodata.str1.77918800745652162901)
+                  004247bc    00000019     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : TimerP_rti.obj (.rodata.str1.163340783655579610271)
+                  004247d5    00000019     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : soc_rcm.obj (.rodata.str1.164767278446434951321)
+                  004247ee    00000019                                                 : uart_sci_edma.obj (.rodata.str1.1694563462317297321)
+                  00424807    00000019                                                 : qspi_edma.obj (.rodata.str1.48709671272779746201)
+                  00424820    00000019                                                 : uart_sci.obj (.rodata.str1.55013173113347637961)
+                  00424839    00000019     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : SysTickTimerP.obj (.rodata.str1.61321094930033951131)
+                  00424852    00000019     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : uart_sci.obj (.rodata.str1.87895611013758742281)
+                  0042486b    00000019     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : TaskP_freertos.obj (.rodata.str1.9739094191316291871)
+                  00424884    00000018     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : uart_sci.obj (.rodata.str1.120312415395384906381)
+                  0042489c    00000018     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave_link_common.obj (.rodata.str1.159629092653914960431)
+                  004248b4    00000018     lto36 (.rodata.str1.167083162738894884581)
+                  004248cc    00000018     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : uart_sci_edma.obj (.rodata.str1.96300436347963894471)
+                  004248e4    00000017                                                 : qspi_edma.obj (.rodata.str1.124354099690648782791)
+                  004248fb    00000017                                                 : edma.obj (.rodata.str1.124854076466481638881)
+                  00424912    00000017                                                 : uart_sci.obj (.rodata.str1.165585763696907955751)
+                  00424929    00000017                                                 : soc_rcm.obj (.rodata.str1.85053832093120688671)
+                  00424940    00000016     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : TaskP_freertos.obj (.rodata.str1.10676307621708461601)
+                  00424956    00000016     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : qspi.obj (.rodata.str1.12560174967481994231)
+                  0042496c    00000016     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave_fullcfg.obj (.rodata.str1.141679634910436009881)
+                  00424982    00000016     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : edma.obj (.rodata.str1.168695502010531622391)
+                  00424998    00000016                                                 : uart_sci.obj (.rodata.str1.85700947625728835951)
+                  004249ae    00000016                                                 : qspi.obj (.rodata.str1.92825623095800856511)
+                  004249c4    00000015     lto36 (.rodata.str1.129726287719596111001)
+                  004249d9    00000015     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : uart_sci.obj (.rodata.str1.30326902893263927811)
+                  004249ee    00000015     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave_fullcfg.obj (.rodata.str1.32874431546873497851)
+                  00424a03    00000014     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : edma.obj (.rodata.str1.111851871490580105611)
+                  00424a17    00000014                                                 : uart_sci.obj (.rodata.str1.121623592925719072031)
+                  00424a2b    00000014                                                 : hwa.obj (.rodata.str1.128883140697146463411)
+                  00424a3f    00000014                                                 : uart_sci.obj (.rodata.str1.156252650444771372741)
+                  00424a53    00000014     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave.obj (.rodata.str1.65115404054182740111)
+                  00424a67    00000014                                                 : mmwave_fullcfg.obj (.rodata.str1.88294936616507503111)
+                  00424a7b    00000014     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : SysTickTimerP.obj (.rodata.str1.92242029949279274251)
+                  00424a8f    00000013     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : edma.obj (.rodata.str1.161616063420144653881)
+                  00424aa2    00000013                                                 : uart_sci.obj (.rodata.str1.165533286247086816691)
+                  00424ab5    00000013     lto36 (.rodata.str1.182448289145030847721)
+                  00424ac8    00000013     lto36 (.rodata.str1.20175127299021242131)
+                  00424adb    00000013     lto36 (.rodata.str1.35642901661300414181)
+                  00424aee    00000013     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave_fullcfg.obj (.rodata.str1.55426612929700486041)
+                  00424b01    00000013     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : uart_sci.obj (.rodata.str1.69545364057784193721)
+                  00424b14    00000013     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave_link_common.obj (.rodata.str1.90838639208152472061)
+                  00424b27    00000012     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : edma.obj (.rodata.str1.108028640702030349071)
+                  00424b39    00000012     lto36 (.rodata.str1.117637825059018756571)
+                  00424b4b    00000012     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : uart_sci_edma.obj (.rodata.str1.160953260642837941861)
+                  00424b5d    00000012                                                 : edma.obj (.rodata.str1.168183851025455507691)
+                  00424b6f    00000012                                                 : uart_sci.obj (.rodata.str1.178001865525784930881)
+                  00424b81    00000012                                                 : uart_sci_edma.obj (.rodata.str1.26883157310831064051)
+                  00424b93    00000012     lto36 (.rodata.str1.28739684157162480181)
+                  00424ba5    00000012     lto36 (.rodata.str1.47351989294777653411)
+                  00424bb7    00000012     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave_link_common.obj (.rodata.str1.59845429288393569171)
+                  00424bc9    00000012     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : qspi_edma.obj (.rodata.str1.74620174135756680921)
+                  00424bdb    00000011                                                 : edma.obj (.rodata.str1.106738448986847799941)
+                  00424bec    00000011     lto36 (.rodata.str1.115308053220680504391)
+                  00424bfd    00000011     lto36 (.rodata.str1.121542443414787786541)
+                  00424c0e    00000011     lto36 (.rodata.str1.1810207360506015431)
+                  00424c1f    00000011     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : hwa.obj (.rodata.str1.22388292033590996601)
+                  00424c30    00000011     lto36 (.rodata.str1.40920731299922822521)
+                  00424c41    00000011     lto36 (.rodata.str1.43390154323215655061)
+                  00424c52    00000011     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : uart_sci.obj (.rodata.str1.45363221463256978381)
+                  00424c63    00000011     lto36 (.rodata.str1.73167862932821116891)
+                  00424c74    00000011     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : SemaphoreP_freertos.obj (.rodata.str1.7963420168829568641)
+                  00424c85    00000010     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : soc_rcm.obj (.rodata.gSocRcmClkSrcInfoMap)
+                  00424c95    00000002     lto36 (.rodata.str1.172101416285378417721)
+                  00424c97    00000001     --HOLE-- [fill = 0]
+                  00424c98    00000010     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : soc_rcm.obj (.rodata.gSocRcmFixedClocksTbl)
+                  00424ca8    00000010                                                 : soc_rcm.obj (.rodata.gSocRcmXTALFreqTbl)
+                  00424cb8    00000010                                                 : soc_rcm.obj (.rodata.str1.1771380296078173761)
+                  00424cc8    00000010     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : TaskP_freertos.obj (.rodata.str1.22745209103169439961)
+                  00424cd8    00000010     lto36 (.rodata.str1.56308304108380987121)
+                  00424ce8    00000010     lto36 (.rodata.str1.58500172827248451961)
+                  00424cf8    00000010     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave_fullcfg.obj (.rodata.str1.64409403738986779251)
+                  00424d08    00000010     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : TaskP_freertos.obj (.rodata.str1.67167359366876000301)
+                  00424d18    00000010     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : qspi_edma.obj (.rodata.str1.73117382213956597391)
+                  00424d28    00000010     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : HeapP_freertos.obj (.rodata.str1.75213330996912761441)
+                  00424d38    00000010     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave_link_xWRLx4xx.obj (.rodata.str1.83449704529813084731)
+                  00424d48    0000000f     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : uart_sci_edma.obj (.rodata.str1.111748486407635674111)
+                  00424d57    0000000f                                                 : qspi.obj (.rodata.str1.144057298332754841671)
+                  00424d66    0000000f     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : TaskP_freertos.obj (.rodata.str1.144168535726875182631)
+                  00424d75    0000000f     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : edma.obj (.rodata.str1.146140478628064919631)
+                  00424d84    0000000f                                                 : edma.obj (.rodata.str1.161917553004410528641)
+                  00424d93    0000000f                                                 : uart_sci.obj (.rodata.str1.58838004102269809421)
+                  00424da2    0000000f     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave.obj (.rodata.str1.61747709407420108581)
+                  00424db1    0000000f     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : edma.obj (.rodata.str1.7213619448781788421)
+                  00424dc0    0000000e                                                 : uart_sci.obj (.rodata.str1.103833506493370671461)
+                  00424dce    0000000e     lto36 (.rodata.str1.126619101496282759961)
+                  00424ddc    0000000e     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : edma.obj (.rodata.str1.71946734960229262581)
+                  00424dea    0000000e     lto36 (.rodata.str1.99055826415281784911)
+                  00424df8    0000000d     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : HeapP_internal.obj (.rodata.str1.11555398284746136581)
+                  00424e05    0000000d     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : edma.obj (.rodata.str1.20711589974906254701)
+                  00424e12    0000000d                                                 : hwa.obj (.rodata.str1.46714508809765421371)
+                  00424e1f    0000000d     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : TimerP_rti.obj (.rodata.str1.51211297992652554341)
+                  00424e2c    0000000d                                                  : TimerP_rti.obj (.rodata.str1.95421818570448429971)
+                  00424e39    00000001     --HOLE-- [fill = 0]
+                  00424e3a    0000000c     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : soc_rcm.obj (.rodata.gSocRcmMcanClkSrcValMap)
+                  00424e46    0000000c                                                 : soc_rcm.obj (.rodata.gSocRcmQspiClkSrcValMap)
+                  00424e52    0000000c                                                 : soc_rcm.obj (.rodata.gSocRcmSpiClkSrcValMap)
+                  00424e5e    0000000c     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : ClockP_freertos_m4.obj (.rodata.str1.12099769221571131241)
+                  00424e6a    0000000c     lto36 (.rodata.str1.161249610644883450501)
+                  00424e76    0000000c     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave.obj (.rodata.str1.24089153903669908271)
+                  00424e82    0000000c     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : SemaphoreP_freertos.obj (.rodata.str1.58303800943864521271)
+                  00424e8e    0000000c     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : qspi.obj (.rodata.str1.76608676823413182551)
+                  00424e9a    0000000b                                                 : uart_sci.obj (.rodata.str1.132042644373295978941)
+                  00424ea5    0000000b     lto36 (.rodata.str1.160764481435816029071)
+                  00424eb0    0000000b     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : uart_sci.obj (.rodata.str1.174583129905367634191)
+                  00424ebb    0000000b     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : TaskP_freertos.obj (.rodata.str1.174900402654197424381)
+                  00424ec6    0000000b     lto36 (.rodata.str1.26717589108650359801)
+                  00424ed1    0000000b     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : edma.obj (.rodata.str1.76990244014968518721)
+                  00424edc    0000000a                                                 : soc_rcm.obj (.rodata.gSocRcmRtiClkSrcValMap)
+                  00424ee6    0000000a                                                 : soc_rcm.obj (.rodata.gSocRcmWdtClkSrcValMap)
+                  00424ef0    0000000a                                                 : uart_sci.obj (.rodata.str1.124552654841916713531)
+                  00424efa    0000000a                                                 : edma.obj (.rodata.str1.138945604539585827651)
+                  00424f04    0000000a                                                 : edma.obj (.rodata.str1.155011958078798190681)
+                  00424f0e    0000000a                                                 : uart_sci.obj (.rodata.str1.170731718426455550511)
+                  00424f18    0000000a                                                 : qspi.obj (.rodata.str1.42250777056531364411)
+                  00424f22    0000000a                                                 : qspi.obj (.rodata.str1.74616868707024351891)
+                  00424f2c    00000009     lto36 (.rodata.str1.38592082016207414801)
+                  00424f35    00000009     lto36 (.rodata.str1.80795799628974347021)
+                  00424f3e    00000002     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave.obj (.rodata.str1.4584839215036068511)
+                  00424f40    00000008     lto36 (.rodata..L__const._sproc_float.special)
+                  00424f48    00000008     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : soc_rcm.obj (.rodata.gSocRcmPeripheralClkSrcInfoMap)
+                  00424f50    00000008     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : timers.obj (.rodata.str1.48907828374953663071)
+                  00424f58    00000008     lto36 (.rodata.str1.97037762047341043911)
+                  00424f60    00000006     lto36 (.rodata._sproc_int.barr)
+                  00424f66    00000006     lto36 (.rodata.str1.692792057094058341)
+                  00424f6c    00000006     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : edma.obj (.rodata.str1.88401663264709294401)
+                  00424f72    00000005     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : printf.obj (.rodata.str1.119016125874353717991)
+                  00424f77    00000005     lto36 (.rodata.str1.13215702800586751121)
+                  00424f7c    00000005     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : timers.obj (.rodata.str1.171292879472474763341)
+                  00424f81    00000005                                                  : printf.obj (.rodata.str1.23819535256173504321)
+                  00424f86    00000005                                                  : tasks.obj (.rodata.str1.82129946285546181581)
+                  00424f8b    00000004                                                  : printf.obj (.rodata.str1.127360175834607756121)
+                  00424f8f    00000004                                                  : printf.obj (.rodata.str1.129146086478572783701)
+                  00424f93    00000004     lto36 (.rodata.str1.17456772708866877191)
+                  00424f97    00000001     --HOLE-- [fill = 0]
+                  00424f98    00000004     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : tasks.obj (.rodata.uxTopUsedPriority)
+
+.data      0    00424fa0    00000766     
+                  00424fa0    000000c8     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : power_xwrLx4xx.obj (.data.Power_module)
+                  00425068    00000080     mmw_1dsensing.o (.data.rangeProfile)
+                  004250e8    00000078     libsysbm.a : host_device.c.obj (.data._device)
+                  00425160    00000070     ti_board_open_close.o (.data.gFlashDevCfg_MX25V1635F)
+                  004251d0    0000006c     lto36 (.data..L_MergedGlobals)
+                  0042523c    00000064     drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib : qspi.obj (.data.gQspiDrvObj)
+                  004252a0    00000064                                                 : uart_sci.obj (.data.gUartDrvObj)
+                  00425304    00000004     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : tasks.obj (.data.FreeRTOS_errno)
+                  00425308    00000060     mmw_1dsensing.o (.data.gProcTiming)
+                  00425368    00000050     lto36 (.data.gEdmaAttrs)
+                  004253b8    00000050     lto36 (.data.gPinMuxMainDomainCfg)
+                  00425408    00000040     ti_dpl_config.o (.data.gMpuRegionConfig)
+                  00425448    0000003c     mmw_1dsensing.o (.data.factoryCalCfg)
+                  00425484    00000038     lto36 (.data.gQspiAttrs)
+                  004254bc    00000038     ti_drivers_open_close.o (.data.gUartParams)
+                  004254f4    00000030     ti_board_open_close.o (.data.gFlashAttrs_MX25V1635F)
+                  00425524    00000030     ti_drivers_config.o (.data.gHwaAttrs)
+                  00425554    00000004     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave_link_xWRLx4xx.obj (.data.MMWave_ISRHandle)
+                  00425558    00000028     mmw_1dsensing.o (.data.gFactoryCalibDataStorage)
+                  00425580    00000024     ti_power_clock_config.o (.data.gSocModulesClockFrequency)
+                  004255a4    0000001c     board.xwrL64xx.m4f.ti-arm-clang.debug.lib : flash_nor_qspi.obj (.data.gFlashNorQspiFxns)
+                  004255c0    00000018     ti_power_clock_config.o (.data.gSocModules)
+                  004255d8    00000014     ti_dpl_config.o (.data.gClockConfig)
+                  004255ec    00000010     ti_board_open_close.o (.data.gFlashConfig)
+                  004255fc    00000010     board.xwrL64xx.m4f.ti-arm-clang.debug.lib : flash_nor_qspi.obj (.data.gFlashToSpiProtocolMap)
+                  0042560c    0000000c     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : AddrTranslateP.obj (.data.gAddrTranslateConfig)
+                  00425618    0000000c     ti_dpl_config.o (.data.gMpuConfig)
+                  00425624    00000008     ti_drivers_config.o (.data.gEdmaConfig)
+                  0042562c    00000008     ti_board_open_close.o (.data.gFlashParams)
+                  00425634    00000008     ti_drivers_config.o (.data.gQspiConfig)
+                  0042563c    00000008     lto36 (.data.gUartAttrs)
+                  00425644    00000008     ti_drivers_config.o (.data.gUartConfig)
+                  0042564c    00000008     mmw_1dsensing.o (.data.peak1DDistance)
+                  00425654    00000008     mmw_1dsensing.o (.data.peak1DMag)
+                  0042565c    00000006     control.xwrL64xx.m4f.ti-arm-clang.debug.lib : mmwave_link_xWRLx4xx.obj (.data.MMWave_openLink.mmwaveOldTemps)
+                  00425662    00000001                                                 : mmwave_link_xWRLx4xx.obj (.data.MMWave_openLink.oldtempBinIndex)
+                  00425663    00000001                                                 : mmwave_fullcfg.obj (.data.isHeapMemAllocated)
+                  00425664    00000004     libc.a : aeabi_portable.c.obj (.data.__aeabi_errno)
+                  00425668    00000004     mmw_1dsensing.o (.data.chirpCntIsr)
+                  0042566c    00000004     mmw_1dsensing.o (.data.frameCntIsr)
+                  00425670    00000004     mmw_1dsensing.o (.data.frameCounter)
+                  00425674    00000004     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : DebugP_freertos.obj (.data.gDebugLogIsInitDone)
+                  00425678    00000004                                                  : DebugP_log.obj (.data.gDebugLogZone)
+                  0042567c    00000004                                                  : DebugP_uartLogWriter.obj (.data.gDebugP_uartDrvIndex)
+                  00425680    00000004     ti_drivers_config.o (.data.gEdmaConfigNum)
+                  00425684    00000004     ti_drivers_open_close.o (.data.gEdmaParams)
+                  00425688    00000004     ti_board_open_close.o (.data.gFlashConfigNum)
+                  0042568c    00000004     ti_drivers_config.o (.data.gHwaConfigNum)
+                  00425690    00000004     ti_drivers_config.o (.data.gHwaObjectPtr)
+                  00425694    00000004     ti_drivers_config.o (.data.gQspiConfigNum)
+                  00425698    00000004     ti_drivers_open_close.o (.data.gQspiParams)
+                  0042569c    00000004     ti_drivers_config.o (.data.gUartConfigNum)
+                  004256a0    00000004     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : power_xwrLx4xx_freertos.obj (.data.idleTicks)
+                  004256a4    00000004     mmw_1dsensing.o (.data.loopCnt)
+                  004256a8    00000004     mmw_1dsensing.o (.data.numPeaks)
+                  004256ac    00000004     mmw_1dsensing.o (.data.peak1DLoc)
+                  004256b0    00000004     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : timers.obj (.data.prvSampleTimeNow.xLastTime)
+                  004256b4    00000004                                                  : tasks.obj (.data.pxCurrentTCB)
+                  004256b8    00000004     mmw_1dsensing.o (.data.rangeResolution)
+                  004256bc    00000004     common_full.o (.data.sensPerChirpLuTable)
+                  004256c0    00000004     mmw_1dsensing.o (.data.status)
+                  004256c4    00000004     freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib : port.obj (.data.ulPortSchedularRunning)
+                  004256c8    00000004                                                  : port.obj (.data.uxCriticalNesting)
+                  004256cc    00000004                                                  : tasks.obj (.data.uxCurrentNumberOfTasks)
+                  004256d0    00000004                                                  : tasks.obj (.data.uxDeletedTasksWaitingCleanUp)
+                  004256d4    00000004                                                  : tasks.obj (.data.uxSchedulerSuspended)
+                  004256d8    00000004                                                  : tasks.obj (.data.uxTaskNumber)
+                  004256dc    00000004                                                  : tasks.obj (.data.uxTopReadyPriority)
+                  004256e0    00000004                                                  : tasks.obj (.data.xIdleTaskHandle)
+                  004256e4    00000004                                                  : tasks.obj (.data.xNextTaskUnblockTime)
+                  004256e8    00000004                                                  : tasks.obj (.data.xNumOfOverflows)
+                  004256ec    00000004                                                  : tasks.obj (.data.xPendedTicks)
+                  004256f0    00000004                                                  : tasks.obj (.data.xSchedulerRunning)
+                  004256f4    00000004                                                  : tasks.obj (.data.xTickCount)
+                  004256f8    00000004                                                  : timers.obj (.data.xTimerQueue)
+                  004256fc    00000004                                                  : timers.obj (.data.xTimerTaskHandle)
+                  00425700    00000004                                                  : tasks.obj (.data.xYieldPending)
+                  00425704    00000001     mmw_1dsensing.o (.data.isSetupedma)
+                  00425705    00000001     mmw_1dsensing.o (.data.peakCnt)
+
+MODULE SUMMARY
+
+       Module                              code    ro data   rw data
+       ------                              ----    -------   -------
+    .\
+       mmw_1dsensing.o                     5756    0         9460   
+       common_full.o                       1136    0         4      
+       mmw_flash_cal.o                     432     0         8      
+       main.o                              108     0         0      
+    +--+-----------------------------------+-------+---------+---------+
+       Total:                              7432    0         9472   
+                                                                    
+    .\syscfg\
+       ti_drivers_open_close.o             776     0         76     
+       ti_board_open_close.o               300     0         188    
+       ti_dpl_config.o                     284     0         96     
+       ti_drivers_config.o                 218     0         92     
+       ti_power_clock_config.o             184     0         60     
+       ti_pinmux_config.o                  18      0         0      
+       ti_board_config.o                   2       0         0      
+    +--+-----------------------------------+-------+---------+---------+
+       Total:                              1782    0         512    
+                                                                    
+    C:\Users\eeric\AppData\Local\Temp\
+       lto36                               2094    3080      18312  
+    +--+-----------------------------------+-------+---------+---------+
+       Total:                              2094    3080      18312  
+                                                                    
+    C:/ti/MMWAVE_L_SDK_05_05_04_02/firmware/mmwave_dfp/mmwavelink/lib/xWRLx432/mmwavelink_m4.lib
+       rl_device.o                         1530    0         148    
+       rl_sensor.o                         310     0         0      
+    +--+-----------------------------------+-------+---------+---------+
+       Total:                              1840    0         148    
+                                                                    
+    C:/ti/MMWAVE_L_SDK_05_05_04_02/source/board/lib/board.xwrL64xx.m4f.ti-arm-clang.debug.lib
+       flash_nor_qspi.obj                  3178    0         44     
+       flash.obj                           534     0         0      
+    +--+-----------------------------------+-------+---------+---------+
+       Total:                              3712    0         44     
+                                                                    
+    C:/ti/MMWAVE_L_SDK_05_05_04_02/source/control/lib/control.xwrL64xx.m4f.ti-arm-clang.debug.lib
+       mmwave_fullcfg.obj                  1526    261       16449  
+       mmwave_link_common.obj              3656    1023      0      
+       mmwave.obj                          1582    222       672    
+       mmwave_link_xWRLx4xx.obj            1818    57        80     
+       mmwave_osal.obj                     306     0         192    
+       mmwave_listlib.obj                  244     0         0      
+    +--+-----------------------------------+-------+---------+---------+
+       Total:                              9132    1563      17393  
+                                                                    
+    C:/ti/MMWAVE_L_SDK_05_05_04_02/source/drivers/lib/drivers.xwrL64xx.m4f.ti-arm-clang.debug.lib
+       hwa.obj                             7374    229       256    
+       edma.obj                            7078    308       0      
+       uart_sci.obj                        4046    324       100    
+       qspi.obj                            4088    120       100    
+       soc_rcm.obj                         3890    282       0      
+       qspi_edma.obj                       1522    134       0      
+       uart_sci_edma.obj                   1502    100       0      
+       soc.obj                             310     0         0      
+       power_xwrLx4xx.obj                  64      0         200    
+       gpio.obj                            232     0         0      
+       pinmux.obj                          98      0         0      
+    +--+-----------------------------------+-------+---------+---------+
+       Total:                              30204   1497      656    
+                                                                    
+    C:/ti/MMWAVE_L_SDK_05_05_04_02/source/kernel/freertos/lib/freertos.xwrL64xx.m4f.ti-arm-clang.debug.lib
+       printf.obj                          7232    98        0      
+       port.obj                            684     0         5376   
+       tasks.obj                           4250    9         484    
+       queue.obj                           3080    0         256    
+       HwiP_armv7m.obj                     1262    0         640    
+       timers.obj                          1492    13        388    
+       HeapP_internal.obj                  812     237       0      
+       TaskP_freertos.obj                  468     355       0      
+       SemaphoreP_freertos.obj             554     170       72     
+       ClockP_freertos_m4.obj              396     266       0      
+       HwiP_armv7m_handlers_freertos.obj   262     0         320    
+       MpuP_armv7m.obj                     574     0         0      
+       SysTickTimerP.obj                   414     145       0      
+       TimerP_rti.obj                      396     141       0      
+       ClockP_freertos.obj                 356     0         56     
+       list.obj                            296     0         0      
+       DebugP_log.obj                      204     42        4      
+       DebugP_freertos.obj                 146     0         100    
+       AddrTranslateP.obj                  232     0         12     
+       HeapP_freertos.obj                  92      88        0      
+       boot_armv7m.obj                     144     0         0      
+       DebugP_uartLogWriter.obj            124     0         4      
+       power_xwrLx4xx_freertos.obj         62      0         4      
+       heap_3.obj                          32      0         0      
+       CacheP_null.obj                     24      0         0      
+    +--+-----------------------------------+-------+---------+---------+
+       Total:                              23588   1564      7716   
+                                                                    
+    C:/ti/MMWAVE_L_SDK_05_05_04_02/source/utils/lib/utils.xwrL64xx.m4f.ti-arm-clang.debug.lib
+       mathutils.obj                       62      0         0      
+    +--+-----------------------------------+-------+---------+---------+
+       Total:                              62      0         0      
+                                                                    
+    C:\ti\ccs1281\ccs\tools\compiler\ti-cgt-armllvm_3.2.2.LTS\lib\armv7em-ti-none-eabihf/c/libc.a
+       _scanfi.c.obj                       3172    0         0      
+       strtod.c.obj                        1164    0         0      
+       strtoll.c.obj                       456     0         0      
+       strtoull.c.obj                      384     0         0      
+       e_sqrt.c.obj                        360     0         0      
+       s_floor.c.obj                       320     0         0      
+       strtol.c.obj                        312     0         0      
+       strtoul.c.obj                       284     0         0      
+       s_scalbn.c.obj                      268     0         0      
+       s_round.c.obj                       260     0         0      
+       aeabi_ctype.S.obj                   0       257       0      
+       memory.c.obj                        252     0         0      
+       s_cosf.c.obj                        200     0         0      
+       s_floorf.c.obj                      156     0         0      
+       s_roundf.c.obj                      126     0         0      
+       atoi.c.obj                          64      0         0      
+       autoinit.c.obj                      56      0         0      
+       sscanf.c.obj                        48      0         0      
+       memcmp.c.obj                        34      0         0      
+       memcpy_t2.S.obj                     18      0         0      
+       s_lroundf.c.obj                     16      0         0      
+       memset_t2.S.obj                     14      0         0      
+       aeabi_portable.c.obj                8       0         4      
+       exit.c.obj                          4       0         0      
+       _lock.c.obj                         2       0         0      
+    +--+-----------------------------------+-------+---------+---------+
+       Total:                              7978    257       4      
+                                                                    
+    C:\ti\ccs1281\ccs\tools\compiler\ti-cgt-armllvm_3.2.2.LTS\lib\armv7em-ti-none-eabihf/c/libsysbm.a
+       trgmsg.c.obj                        100     0         288    
+       host_device.c.obj                   0       0         120    
+       hostopen.c.obj                      92      0         8      
+       hostrename.c.obj                    96      0         0      
+       hostlseek.c.obj                     92      0         0      
+       hostread.c.obj                      88      0         0      
+       hostwrite.c.obj                     88      0         0      
+       hostunlink.c.obj                    60      0         0      
+       hostclose.c.obj                     56      0         0      
+    +--+-----------------------------------+-------+---------+---------+
+       Total:                              672     0         416    
+                                                                    
+    C:\ti\ccs1281\ccs\tools\compiler\ti-cgt-armllvm_3.2.2.LTS\lib\clang/15.0.7/lib/armv7em-ti-none-eabihf/libclang_rt.builtins.a
+       adddf3.S.obj                        438     0         0      
+       divdf3.S.obj                        310     0         0      
+       comparedf2.c.obj                    264     0         0      
+       muldf3.S.obj                        252     0         0      
+       udivmoddi4.S.obj                    176     0         0      
+       truncdfsf2.S.obj                    110     0         0      
+       aeabi_dcmp.S.obj                    98      0         0      
+       fixdfsi.S.obj                       72      0         0      
+       fixunsdfsi.S.obj                    68      0         0      
+       extendsfdf2.S.obj                   56      0         0      
+       floatsidf.S.obj                     46      0         0      
+       floatunsidf.S.obj                   32      0         0      
+       aeabi_uldivmod.S.obj                20      0         0      
+       aeabi_memset.S.obj                  8       0         0      
+       aeabi_memcpy.S.obj                  4       0         0      
+       aeabi_div0.c.obj                    2       0         0      
+    +--+-----------------------------------+-------+---------+---------+
+       Total:                              1956    0         0      
+                                                                    
+       Heap:                               0       0         8192   
+       Stack:                              0       0         8192   
+    +--+-----------------------------------+-------+---------+---------+
+       Grand Total:                        90452   7961      71057  
+
+
+GLOBAL SYMBOLS: SORTED ALPHABETICALLY BY Name 
+
+address   name                               
+-------   ----                               
+0041aee1  AddrTranslateP_getLocalAddr        
+0040ccc4  AppDebugData                       
+00423037  Board_driversClose                 
+0042299d  Board_driversOpen                  
+004206d9  Board_flashClose                   
+0041c0c1  Board_flashOpen                    
+0041a334  C$$EXIT                            
+00421cd7  C$$IO$$                            
+00422fef  CacheP_inv                         
+00422ffb  CacheP_wb                          
+0042303f  ClockP_getTicks                    
+0041e601  ClockP_getTimeUsec                 
+00422f51  ClockP_getTimerCount               
+00417085  ClockP_init                        
+00423047  ClockP_timerClearOverflowInt       
+00421ce1  ClockP_timerTickIsr                
+004228a1  ClockP_usecToTicks                 
+0041ed5d  ClockP_usleep                      
+004220f9  DebugP_logZoneEnable               
+00421415  DebugP_uartLogWriterPutChar        
+00422c41  DebugP_uartSetDrvIndex             
+00422125  Dpl_init                           
+0041e791  Drivers_uartInit                   
+0041edd1  EDMACCPaRAMEntry_init              
+00422819  EDMAChannelToParamMap              
+0042037f  EDMAClrEvtRegion                   
+004203cd  EDMAClrIntrRegion                  
+0041ef2d  EDMAClrMissEvtRegion               
+0041c3a9  EDMAConfigureChannelRegion         
+0041b69f  EDMADisableChInShadowRegRegion     
+0042041b  EDMADisableDmaEvtRegion            
+00420469  EDMADisableEvtIntrRegion           
+00422551  EDMADisableQdmaEvtRegion           
+0041e1a7  EDMADisableTransferRegion          
+0041b909  EDMAEnableChInShadowRegRegion      
+004204b7  EDMAEnableDmaEvtRegion             
+00420809  EDMAEnableEvtIntrRegion            
+00422577  EDMAEnableQdmaEvtRegion            
+0041e233  EDMAEnableTransferRegion           
+0041f83f  EDMAFreeChannelRegion              
+0042259d  EDMAGetIntrStatusRegion            
+004225c3  EDMAIntrStatusHighGetRegion        
+0041bdc3  EDMAMapChToEvtQ                    
+00420855  EDMAMapQdmaChToPaRAM               
+00421ab7  EDMAQdmaClrMissEvtRegion           
+0042004f  EDMAReadIntrStatusRegion           
+00420505  EDMASetEvtRegion                   
+0041d35f  EDMASetPaRAM                       
+0041ddb3  EDMAUnmapChToEvtQ                  
+00422b0d  EDMA_allocDmaChannel               
+00422b23  EDMA_allocParam                    
+00422b39  EDMA_allocTcc                      
+0041ced1  EDMA_close                         
+00422b4f  EDMA_freeDmaChannel                
+00422b65  EDMA_freeParam                     
+00422b7b  EDMA_freeTcc                       
+0041f4c1  EDMA_getBaseAddr                   
+0041fe51  EDMA_getHandle                     
+00421c09  EDMA_getRegionId                   
+0041e2bf  EDMA_init                          
+00422aad  EDMA_isInterruptEnabled            
+00416d7d  EDMA_open                          
+0041876d  EDMA_registerIntr                  
+00417a81  EDMA_unregisterIntr                
+00421da9  Flash_close                        
+00421453  Flash_eraseBlk                     
+0041c45f  Flash_offsetToBlkPage              
+0041f6b7  Flash_open                         
+00420b8d  Flash_read                         
+00420bd5  Flash_write                        
+00425304  FreeRTOS_errno                     
+00422d31  GPIO_moduleEnable                  
+00421dd9  GPIO_pinWriteHigh                  
+00421e09  GPIO_pinWriteLow                   
+0041fb31  GPIO_setDirMode                    
+0040e595  HWA_configCommon                   
+0040f5c9  HWA_configParamSet                 
+00418d71  HWA_configRam                      
+0041e811  HWA_enable                         
+0041f529  HWA_enableDoneInterrupt            
+00411227  HWA_init                           
+00412aab  HWA_open                           
+004209d1  HWA_setSoftwareTrigger             
+004228e1  HeapP_alloc                        
+004218ad  HeapP_construct                    
+0040c430  HwaParamsetIntr                    
+0041101d  HwiP_Params_init                   
+0041a2e5  HwiP_busFault_handler              
+00410f1d  HwiP_clearInt                      
+00411045  HwiP_construct                     
+0041a321  HwiP_debugMon_handler              
+00411101  HwiP_destruct                      
+0041116b  HwiP_disable                       
+00410de7  HwiP_disableInt                    
+00411187  HwiP_enable                        
+00410d5d  HwiP_enableInt                     
+0041a2bd  HwiP_hardFault_handler             
+004226f3  HwiP_inISR                         
+0041119f  HwiP_init                          
+0041a22f  HwiP_interrupt_handler             
+0041a2d1  HwiP_memFault_handler              
+0041a285  HwiP_nmi_handler                   
+00411147  HwiP_post                          
+0041a30d  HwiP_reserved_handler              
+00410dcb  HwiP_restore                       
+00410e7f  HwiP_restoreInt                    
+00410f5b  HwiP_setPri                        
+0041a2f9  HwiP_usageFault_handler            
+00425554  MMWave_ISRHandle                   
+00419f17  MMWave_LinkInitCommon              
+0041a833  MMWave_addChirp                    
+0041adf3  MMWave_addProfile                  
+0041d71f  MMWave_config                      
+00419339  MMWave_configLink                  
+004200a1  MMWave_decodeError                 
+00422f5f  MMWave_decodeErrorLevel            
+0041537d  MMWave_deviceGetVersion            
+00420dcd  MMWave_encodeError                 
+0041e34b  MMWave_execute                     
+0041b9d5  MMWave_executeLink                 
+00419217  MMWave_factoryCalibConfig          
+0041be83  MMWave_getChirpCfg                 
+0041a739  MMWave_getChirpHandle              
+0041e911  MMWave_getNumChirps                
+0041e3d7  MMWave_getNumProfiles              
+0041db5f  MMWave_getProfileCfg               
+0041c737  MMWave_getProfileHandle            
+0041e463  MMWave_getTemperatureReport        
+0041ab17  MMWave_init                        
+0041f1d3  MMWave_initLink                    
+00420e9f  MMWave_listAdd                     
+0041fea7  MMWave_listCat                     
+00423013  MMWave_listGetHead                 
+0042301f  MMWave_listGetNext                 
+0042118d  MMWave_listRemove                  
+0041afc9  MMWave_open                        
+00411b09  MMWave_openLink                    
+00420ee3  MMWave_osalMutexCreate             
+00422bbd  MMWave_osalMutexDelete             
+00422151  MMWave_osalMutexLock               
+00422d43  MMWave_osalMutexUnlock             
+00420e13  MMWave_osalSemCreate               
+00422bd3  MMWave_osalSemDelete               
+00422d55  MMWave_osalSemSignal               
+0042217d  MMWave_osalSemWait                 
+0041b41f  MMWave_start                       
+0041f901  MMWave_startLink                   
+004148a1  MpuP_RegionAttrs_init              
+00414a23  MpuP_disable                       
+004149c5  MpuP_enable                        
+00414a61  MpuP_init                          
+00414a51  MpuP_isEnable                      
+004148cf  MpuP_setRegion                     
+00420197  Pinmux_config                      
+00421315  Power_idleFunc                     
+00424fa0  Power_module                       
+00421f89  QSPI_EdmaParams_init               
+0041f383  QSPI_close                         
+0041556f  QSPI_edmaChannelConfig             
+0041c515  QSPI_edmaChannelFree               
+00413429  QSPI_edmaTransfer                  
+004205a1  QSPI_getHandle                     
+0041dbf7  QSPI_init                          
+00420a1b  QSPI_intClear                      
+00420a65  QSPI_intDisable                    
+00415b09  QSPI_open                          
+004174d9  QSPI_readCmd                       
+00421fb7  QSPI_readCmdParams_init            
+004208ed  QSPI_readMemMapMode                
+004221a9  QSPI_setAddressByteCount           
+004221d5  QSPI_setDummyBitCount              
+0042238d  QSPI_setMemAddrSpace               
+0041ef9f  QSPI_setPreScaler                  
+00421e39  QSPI_setReadCmd                    
+00422201  QSPI_setRxLines                    
+00421e69  QSPI_setWriteCmd                   
+0042222d  QSPI_transaction_init              
+00417be5  QSPI_writeCmd                      
+00421fe5  QSPI_writeCmdParams_init           
+0041fb8b  QSPI_writeConfigMode               
+00422a45  SOC_clocksEnable                   
+00421961  SOC_controlModuleLockMMR           
+00420f6b  SOC_controlModuleUnlockMMR         
+004223b7  SOC_getEfusePgVersion              
+00422489  SOC_isDeviceAOP                    
+004229d5  SOC_moduleClockEnable              
+00422a5f  SOC_moduleSetClockFrequency        
+0041de45  SOC_rcmEnableADPLLClock            
+00410869  SOC_rcmEnablePeripheralClock       
+0041c7eb  SOC_rcmGetPeripheralClock          
+00420c1d  SOC_rcmSetM4ClockSrc               
+0041b76d  SOC_rcmSetPeripheralClock          
+0041fdf9  SOC_virtToPhy                      
+0041ded7  SemaphoreP_constructBinary         
+0041f0f5  SemaphoreP_constructMutex          
+00422bff  SemaphoreP_destruct                
+0041d991  SemaphoreP_pend                    
+0041eb05  SemaphoreP_post                    
+00422259  SysTickTimerP_Params_init          
+00422d79  SysTickTimerP_getCount             
+00422d8b  SysTickTimerP_getReloadCount       
+00419bf1  SysTickTimerP_setup                
+00422a79  SysTickTimerP_start                
+00422a93  SysTickTimerP_stop                 
+0041fbe5  System_init                        
+00422daf  TI_memcpy_small                    
+00422fa5  TI_memset_small                    
+00422285  TaskP_Params_init                  
+00416bed  TaskP_construct                    
+00422af5  TaskP_yield                        
+00422013  TimerP_Params_init                 
+00422c91  TimerP_clearOverflowInt            
+0041c5cb  TimerP_init                        
+00422961  TimerP_isr0                        
+004189db  TimerP_setup                       
+00422c15  TimerP_stop                        
+00416711  UART_close                         
+0041370f  UART_edmaChannelConfig             
+0041b18f  UART_flushTxFifo                   
+00420985  UART_getHandle                     
+0041cb67  UART_init                          
+00413c85  UART_open                          
+004171fb  UART_write                         
+004163bd  UART_writeDma                      
+0040c010  _CIOBUF_                           
+0041ea0d  _DebugP_assert                     
+00422717  _DebugP_assertNoLog                
+0041df69  _DebugP_logZone                    
+0040cf00  __BSS_END                          
+00400200  __BSS_START                        
+0040c010  __CIOBUF_                          
+0045a000  __STACK_END                        
+00002000  __STACK_SIZE                       
+00002000  __SYSMEM_SIZE                      
+00000000  __TI_ATRegion0_region_sz           
+00000000  __TI_ATRegion0_src_addr            
+00000000  __TI_ATRegion0_trg_addr            
+00000000  __TI_ATRegion1_region_sz           
+00000000  __TI_ATRegion1_src_addr            
+00000000  __TI_ATRegion1_trg_addr            
+00000000  __TI_ATRegion2_region_sz           
+00000000  __TI_ATRegion2_src_addr            
+00000000  __TI_ATRegion2_trg_addr            
+UNDEFED   __TI_CINIT_Base                    
+UNDEFED   __TI_CINIT_Limit                   
+UNDEFED   __TI_Handler_Table_Base            
+UNDEFED   __TI_Handler_Table_Limit           
+00421bd1  __TI_auto_init_nobinit_nopinit     
+004251dc  __TI_cleanup_ptr                   
+004251e0  __TI_dtors_ptr                     
+ffffffff  __TI_pprof_out_hndl                
+ffffffff  __TI_prof_data_size                
+ffffffff  __TI_prof_data_start               
+00421e99  __TI_readmsg                       
+00400000  __TI_static_base__                 
+00421cad  __TI_writemsg                      
+00415eaf  __adddf3                           
+00423080  __aeabi_ctype_table_               
+00423080  __aeabi_ctype_table_C              
+0041f165  __aeabi_d2f                        
+00420c65  __aeabi_d2iz                       
+004210c1  __aeabi_d2uiz                      
+00415eaf  __aeabi_dadd                       
+0041f7dd  __aeabi_dcmpeq                     
+0041f819  __aeabi_dcmpge                     
+0041f82d  __aeabi_dcmpgt                     
+0041f805  __aeabi_dcmple                     
+0041f7f1  __aeabi_dcmplt                     
+00421ec9  __aeabi_dcmpun                     
+004188a5  __aeabi_ddiv                       
+0041a541  __aeabi_dmul                       
+00415ea5  __aeabi_dsub                       
+00421b61  __aeabi_f2d                        
+00422041  __aeabi_i2d                        
+00411b07  __aeabi_ldiv0                      
+00423069  __aeabi_memclr                     
+00423069  __aeabi_memclr4                    
+00423069  __aeabi_memclr8                    
+004177ad  __aeabi_memcpy                     
+004177ad  __aeabi_memcpy4                    
+004177ad  __aeabi_memcpy8                    
+00422921  __aeabi_ui2d                       
+00422cb9  __aeabi_uldivmod                   
+ffffffff  __binit__                          
+0041f2ab  __cmpdf2                           
+004188a5  __divdf3                           
+0041f2ab  __eqdf2                            
+00421b61  __extendsfdf2                      
+00420c65  __fixdfsi                          
+004210c1  __fixunsdfsi                       
+00422041  __floatsidf                        
+00422921  __floatunsidf                      
+0041f23f  __gedf2                            
+0041f23f  __gtdf2                            
+0041f2ab  __ledf2                            
+0041f2ab  __ltdf2                            
+00423079  __mpu_init                         
+0041a541  __muldf3                           
+0041f2ab  __nedf2                            
+00458000  __stack                            
+00400200  __start___llvm_prf_bits            
+00400200  __start___llvm_prf_cnts            
+00400200  __stop___llvm_prf_bits             
+00400200  __stop___llvm_prf_cnts             
+00415ea5  __subdf3                           
+0041f165  __truncdfsf2                       
+0041cc19  __udivmoddi4                       
+00421ec9  __unorddf2                         
+00420b43  _c_int00                           
+0045a000  _sys_memory                        
+UNDEFED   _system_post_cinit                 
+0042275f  _system_pre_init                   
+0041a335  abort                              
+ffffffff  binit                              
+0041bc39  cosf                               
+000243d1  fe_DrvGetHandle                    
+00022f27  fe_fecssClockGate                  
+00021521  fe_fecssClockSwitch                
+000217dd  fe_fecssClose                      
+000231ed  fe_fecssDevClockCtrlCheck_rom      
+000210bd  fe_fecssDevClockCtrl_rom           
+000228b5  fe_fecssDevPwrOff_rom              
+00020281  fe_fecssDevPwrOn_rom               
+00022749  fe_fecssDevStatusGet_rom           
+00023275  fe_fecssDevclkSrcFtClkStsGet       
+00023573  fe_fecssDieIdDataGet               
+00024345  fe_fecssDieIdGet_rom               
+000232f9  fe_fecssFtClockGate                
+00022803  fe_fecssLibDeInit_rom              
+00021a57  fe_fecssLibInit_rom                
+00021dd5  fe_fecssMemInit                    
+00020c0b  fe_fecssOpen                       
+00024361  fe_fecssRfsFaultStatusGet_rom      
+000243e7  fe_getDbgLogFptr                   
+0002365f  fe_hwMemclr                        
+00022cc9  fe_hwMemcopy                       
+0002228d  fe_sensChirpProfComnCfgGet_rom     
+000204c9  fe_sensChirpProfComnCfg_rom        
+0002437d  fe_sensChirpProfTimeCfgGet_rom     
+000206f5  fe_sensChirpProfTimeCfg_rom        
+00022fb9  fe_sensFrameCfgGet_rom             
+00021685  fe_sensFrameCfg_rom                
+00024399  fe_sensPerChirpCfgGet_rom          
+00022363  fe_sensPerChirpCfg_rom             
+000243b5  fe_sensPerChirpCtrlGet_rom         
+00022c1d  fe_sensPerChirpCtrl_rom            
+00022505  fe_sensorStart_rom                 
+0002373d  fe_sensorStatusGet_rom             
+00022d69  fe_sensorStop_rom                  
+00023a3b  fe_validateDevice                  
+00418281  floor                              
+0041d8f5  floorf                             
+00418281  floorl                             
+0041a63d  free                               
+00422c2b  freertos_main                      
+0042560c  gAddrTranslateConfig               
+004255d8  gClockConfig                       
+0040cd08  gClockCtrl                         
+00425678  gDebugLogZone                      
+0042567c  gDebugP_uartDrvIndex               
+00425624  gEdmaConfig                        
+00425680  gEdmaConfigNum                     
+004254f4  gFlashAttrs_MX25V1635F             
+004255ec  gFlashConfig                       
+00425688  gFlashConfigNum                    
+00425160  gFlashDevCfg_MX25V1635F            
+0040cedc  gFlashHandle                       
+004255a4  gFlashNorQspiFxns                  
+0040ce60  gFlashObject_MX25V1635F            
+0042562c  gFlashParams                       
+004255fc  gFlashToSpiProtocolMap             
+00425524  gHwaAttrs                          
+0042568c  gHwaConfigNum                      
+0040c838  gHwaObject                         
+00425690  gHwaObjectPtr                      
+0040b8a0  gHwiCtrl                           
+00400000  gHwiP_vectorTable                  
+0040b600  gMMWave_MCB                        
+0040cee0  gMainTask                          
+0040c7bc  gMainTaskObj                       
+00404200  gMainTaskStack                     
+0040ca88  gMmwOsalMutex                      
+0040cae8  gMmwOsalSem                        
+00425618  gMpuConfig                         
+00425408  gMpuRegionConfig                   
+00425634  gQspiConfig                        
+00425694  gQspiConfigNum                     
+0040cc3c  gRovDummyQueue                     
+0040cee4  gTimerBaseAddr                     
+0040cda0  gTimerHwiObj                       
+00425644  gUartConfig                        
+0042569c  gUartConfigNum                     
+00422f31  lroundf                            
+0041fefd  main                               
+004222b1  mathUtils_ceilLog2                 
+00422d9d  mathUtils_floorLog2                
+00422ce1  putchar_                           
+0041605b  pvHeapMalloc                       
+00422309  pvTaskIncrementMutexHeldCount      
+004256b4  pxCurrentTCB                       
+0041f961  pxPortInitialiseStack              
+00023cb9  rfs_cmdApllClkCtrl_rom             
+000240c3  rfs_cmdChirpProfCfgGet_rom         
+000240f1  rfs_cmdChirpProfCfg_rom            
+0002411f  rfs_cmdCpuStsGet_rom               
+00023cfb  rfs_cmdCwSensorStart_rom           
+00023d3d  rfs_cmdCwSensorStop_rom            
+00023b15  rfs_cmdDbgPdMeas_rom               
+00023b5b  rfs_cmdDbgTxPwrMeas_rom            
+00023d7f  rfs_cmdDebugCfg_rom                
+0002414d  rfs_cmdFactCalDataGet_rom          
+0002417b  rfs_cmdFactCalDataSet_rom          
+00023dc1  rfs_cmdFecssRdifCtrl_rom           
+000241a9  rfs_cmdFwVerGet_rom                
+000241d7  rfs_cmdGpadcCfg_rom                
+00023e03  rfs_cmdGpadcTrig_rom               
+00022dff  rfs_cmdLiveGpadcCtmCfg_rom         
+00022e93  rfs_cmdLiveRxSaturCfg_rom          
+0002268d  rfs_cmdLiveSynthFreqCfg_rom        
+00023e45  rfs_cmdMonEnableTrig_rom           
+00023163  rfs_cmdPllCtrlVltMonCfg_rom        
+00023047  rfs_cmdPmClkMonCfg_rom             
+00023a85  rfs_cmdRespDev0IntHandler          
+000213b5  rfs_cmdRespExecute                 
+00023ba1  rfs_cmdRfCalibrate_rom             
+00023e87  rfs_cmdRfClockBwCfg_rom            
+00023be7  rfs_cmdRfFactCal_rom               
+00023ec9  rfs_cmdRfPwrOnOff_rom              
+00023f0b  rfs_cmdRfStatusGet_rom             
+00023c2d  rfs_cmdRfTxRuntimeClpcCal_rom      
+000230d5  rfs_cmdRxHpfDcSigMonCfg_rom        
+00024205  rfs_cmdRxTxCalDataGet_rom          
+000235ed  rfs_cmdRxTxCalDataSet_rom          
+00023f4d  rfs_cmdSensDynPwrSaveDis_rom       
+00023f8f  rfs_cmdSensDynPwrSaveStsGet_rom    
+0002399f  rfs_cmdSensLbCfg_rom               
+00024013  rfs_cmdSensLbEna_rom               
+00024053  rfs_cmdSensStartCfg_rom            
+00024233  rfs_cmdTempCfg_rom                 
+00023fd1  rfs_cmdTempTrig_rom                
+00022965  rfs_cmdTxNBbMonCfg_rom             
+00022a13  rfs_cmdTxNDcSigMonCfg_rom          
+00022ac1  rfs_cmdTxNPwrMonCfg_rom            
+00022b6f  rfs_cmdTxNRxLbMonCfg_rom           
+000242df  rfs_rfsBootInfoGet                 
+00024301  rfs_rfsBootStatusGet               
+00023c73  rfs_rfsClkCfg                      
+0002394d  rfs_rfsClose                       
+00021b87  rfs_rfsCmdSet                      
+00020001  rfs_rfsOpen                        
+0002123f  rfs_rfsResGet                      
+00023acd  rfs_sensStatusClear                
+0042150d  rl_fecssDevClockCtrl               
+0041eeb9  rl_fecssDevPwrOn                   
+0042154b  rl_fecssDevRdifCtrl                
+00420cad  rl_fecssRfFactoryCal               
+00421589  rl_fecssRfFactoryCalDataSet        
+004215c7  rl_fecssRfPwrOnOff                 
+00420cf5  rl_fecssRfRuntimeCal               
+00421605  rl_fecssRfRxTxCalDataGet           
+00421643  rl_fecssRfRxTxCalDataSet           
+00420d3d  rl_fecssRlRuntimeTxClpcCal         
+00421681  rl_fecssTempMeasCfg                
+004216bf  rl_fecssTempMeasTrig               
+0041bd01  rl_mmWaveDfpVerGet                 
+0041b83b  rl_mmWaveLinkInit                  
+004216fd  rl_sensChirpProfComnCfg            
+0042173b  rl_sensChirpProfTimeCfg            
+00421779  rl_sensDynPwrSaveDis               
+004217b7  rl_sensFrameCfg                    
+004217f5  rl_sensSensorStart                 
+0041a339  round                              
+0041e98f  roundf                             
+0041a339  roundl                             
+00023883  sens_configCtBurstParams           
+00020a71  sens_configCtComnParams            
+00020d9f  sens_configCtPerChirpHw            
+0002428f  sens_configCtResolution            
+000225cd  sens_configCtTimeParams            
+000237ab  sens_configDfeParams               
+000233f9  sens_configFtFrameParams           
+00023819  sens_ctBurstParamsGet              
+00021cb7  sens_ctComnParamsGet               
+00020f33  sens_ctPerChirpHwCfgGet            
+00022439  sens_ctPerChirpHwCtrlGet           
+000238eb  sens_ctSensorStatus                
+000221b5  sens_ctTimeParamsGet               
+000220d7  sens_ctrlCtPerChirpHw              
+00024323  sens_dfeParamsGet                  
+00023477  sens_ftFrameParamsGet              
+000208cb  sens_ftSensorForceStop             
+00021ee7  sens_ftSensorStart                 
+000234f5  sens_ftSensorStatus                
+000239ef  sens_ftSensorStop                  
+00024261  sens_getCtResolution               
+004177b1  sqrt                               
+004177b1  sqrtl                              
+0042287f  stack_init                         
+00420d85  uxListRemove                       
+00424f98  uxTopUsedPriority                  
+00422335  vApplicationGetIdleTaskMemory      
+00422361  vApplicationGetTimerTaskMemory     
+00422681  vHeapCreateStatic                  
+004220cb  vListInitialise                    
+00422f89  vListInitialiseItem                
+0041f457  vListInsert                        
+004219d5  vListInsertEnd                     
+00414f57  vPortConfigTimerForRunTimeStats    
+00421f59  vPortEnterCritical                 
+004226a7  vPortExitCritical                  
+00422941  vPortFree                          
+004227d1  vPortSVCHandler                    
+00421833  vPortSuppressTicksAndSleep         
+0042068b  vPortTimerTickHandler              
+0042023b  vQueueAddToRegistry                
+00422501  vQueueDelete                       
+0041fffb  vQueueUnregisterQueue              
+0041f58d  vQueueWaitForMessageRestricted     
+00420aaf  vTaskDelay                         
+00419571  vTaskDelete                        
+004227f5  vTaskInternalSetTimeOutState       
+00422f97  vTaskMissedYield                   
+004226cd  vTaskPlaceOnEventList              
+00421c75  vTaskPlaceOnEventListRestricted    
+0041a92b  vTaskPriorityDisinheritAfterTimeout
+0041b5cf  vTaskStartScheduler                
+00422f41  vTaskSuspendAll                    
+0041c681  vTaskSwitchContext                 
+00422529  vprintf_                           
+0041f5f1  xPortPendSVHandler                 
+0041f9bf  xPortStartScheduler                
+00421d77  xQueueCreateMutexStatic            
+00420af9  xQueueGenericCreateStatic          
+0041d681  xQueueGenericReset                 
+00417643  xQueueGenericSend                  
+0041c003  xQueueGenericSendFromISR           
+0041cd77  xQueueGiveFromISR                  
+0042032f  xQueueGiveMutexRecursive           
+00417fed  xQueueReceive                      
+0041ca05  xQueueReceiveFromISR               
+0040c530  xQueueRegistry                     
+004168b9  xQueueSemaphoreTake                
+0042028d  xQueueTakeMutexRecursive           
+0041dac5  xTaskCheckForTimeOut               
+0041f083  xTaskCreateStatic                  
+00422d09  xTaskGetCurrentTaskHandle          
+00421b99  xTaskGetSchedulerState             
+00422d1d  xTaskGetTickCount                  
+00417919  xTaskIncrementTick                 
+0041c89f  xTaskPriorityDisinherit            
+0041968d  xTaskPriorityInherit               
+0041cf7b  xTaskRemoveFromEventList           
+00417e99  xTaskResumeAll                     
+0041ebf9  xTimerCreateTimerTask              
+0041dd1f  xTimerGenericCommand               
+
+
+GLOBAL SYMBOLS: SORTED BY Symbol Address 
+
+address   name                               
+-------   ----                               
+00000000  __TI_ATRegion0_region_sz           
+00000000  __TI_ATRegion0_src_addr            
+00000000  __TI_ATRegion0_trg_addr            
+00000000  __TI_ATRegion1_region_sz           
+00000000  __TI_ATRegion1_src_addr            
+00000000  __TI_ATRegion1_trg_addr            
+00000000  __TI_ATRegion2_region_sz           
+00000000  __TI_ATRegion2_src_addr            
+00000000  __TI_ATRegion2_trg_addr            
+00002000  __STACK_SIZE                       
+00002000  __SYSMEM_SIZE                      
+00020001  rfs_rfsOpen                        
+00020281  fe_fecssDevPwrOn_rom               
+000204c9  fe_sensChirpProfComnCfg_rom        
+000206f5  fe_sensChirpProfTimeCfg_rom        
+000208cb  sens_ftSensorForceStop             
+00020a71  sens_configCtComnParams            
+00020c0b  fe_fecssOpen                       
+00020d9f  sens_configCtPerChirpHw            
+00020f33  sens_ctPerChirpHwCfgGet            
+000210bd  fe_fecssDevClockCtrl_rom           
+0002123f  rfs_rfsResGet                      
+000213b5  rfs_cmdRespExecute                 
+00021521  fe_fecssClockSwitch                
+00021685  fe_sensFrameCfg_rom                
+000217dd  fe_fecssClose                      
+00021a57  fe_fecssLibInit_rom                
+00021b87  rfs_rfsCmdSet                      
+00021cb7  sens_ctComnParamsGet               
+00021dd5  fe_fecssMemInit                    
+00021ee7  sens_ftSensorStart                 
+000220d7  sens_ctrlCtPerChirpHw              
+000221b5  sens_ctTimeParamsGet               
+0002228d  fe_sensChirpProfComnCfgGet_rom     
+00022363  fe_sensPerChirpCfg_rom             
+00022439  sens_ctPerChirpHwCtrlGet           
+00022505  fe_sensorStart_rom                 
+000225cd  sens_configCtTimeParams            
+0002268d  rfs_cmdLiveSynthFreqCfg_rom        
+00022749  fe_fecssDevStatusGet_rom           
+00022803  fe_fecssLibDeInit_rom              
+000228b5  fe_fecssDevPwrOff_rom              
+00022965  rfs_cmdTxNBbMonCfg_rom             
+00022a13  rfs_cmdTxNDcSigMonCfg_rom          
+00022ac1  rfs_cmdTxNPwrMonCfg_rom            
+00022b6f  rfs_cmdTxNRxLbMonCfg_rom           
+00022c1d  fe_sensPerChirpCtrl_rom            
+00022cc9  fe_hwMemcopy                       
+00022d69  fe_sensorStop_rom                  
+00022dff  rfs_cmdLiveGpadcCtmCfg_rom         
+00022e93  rfs_cmdLiveRxSaturCfg_rom          
+00022f27  fe_fecssClockGate                  
+00022fb9  fe_sensFrameCfgGet_rom             
+00023047  rfs_cmdPmClkMonCfg_rom             
+000230d5  rfs_cmdRxHpfDcSigMonCfg_rom        
+00023163  rfs_cmdPllCtrlVltMonCfg_rom        
+000231ed  fe_fecssDevClockCtrlCheck_rom      
+00023275  fe_fecssDevclkSrcFtClkStsGet       
+000232f9  fe_fecssFtClockGate                
+000233f9  sens_configFtFrameParams           
+00023477  sens_ftFrameParamsGet              
+000234f5  sens_ftSensorStatus                
+00023573  fe_fecssDieIdDataGet               
+000235ed  rfs_cmdRxTxCalDataSet_rom          
+0002365f  fe_hwMemclr                        
+0002373d  fe_sensorStatusGet_rom             
+000237ab  sens_configDfeParams               
+00023819  sens_ctBurstParamsGet              
+00023883  sens_configCtBurstParams           
+000238eb  sens_ctSensorStatus                
+0002394d  rfs_rfsClose                       
+0002399f  rfs_cmdSensLbCfg_rom               
+000239ef  sens_ftSensorStop                  
+00023a3b  fe_validateDevice                  
+00023a85  rfs_cmdRespDev0IntHandler          
+00023acd  rfs_sensStatusClear                
+00023b15  rfs_cmdDbgPdMeas_rom               
+00023b5b  rfs_cmdDbgTxPwrMeas_rom            
+00023ba1  rfs_cmdRfCalibrate_rom             
+00023be7  rfs_cmdRfFactCal_rom               
+00023c2d  rfs_cmdRfTxRuntimeClpcCal_rom      
+00023c73  rfs_rfsClkCfg                      
+00023cb9  rfs_cmdApllClkCtrl_rom             
+00023cfb  rfs_cmdCwSensorStart_rom           
+00023d3d  rfs_cmdCwSensorStop_rom            
+00023d7f  rfs_cmdDebugCfg_rom                
+00023dc1  rfs_cmdFecssRdifCtrl_rom           
+00023e03  rfs_cmdGpadcTrig_rom               
+00023e45  rfs_cmdMonEnableTrig_rom           
+00023e87  rfs_cmdRfClockBwCfg_rom            
+00023ec9  rfs_cmdRfPwrOnOff_rom              
+00023f0b  rfs_cmdRfStatusGet_rom             
+00023f4d  rfs_cmdSensDynPwrSaveDis_rom       
+00023f8f  rfs_cmdSensDynPwrSaveStsGet_rom    
+00023fd1  rfs_cmdTempTrig_rom                
+00024013  rfs_cmdSensLbEna_rom               
+00024053  rfs_cmdSensStartCfg_rom            
+000240c3  rfs_cmdChirpProfCfgGet_rom         
+000240f1  rfs_cmdChirpProfCfg_rom            
+0002411f  rfs_cmdCpuStsGet_rom               
+0002414d  rfs_cmdFactCalDataGet_rom          
+0002417b  rfs_cmdFactCalDataSet_rom          
+000241a9  rfs_cmdFwVerGet_rom                
+000241d7  rfs_cmdGpadcCfg_rom                
+00024205  rfs_cmdRxTxCalDataGet_rom          
+00024233  rfs_cmdTempCfg_rom                 
+00024261  sens_getCtResolution               
+0002428f  sens_configCtResolution            
+000242df  rfs_rfsBootInfoGet                 
+00024301  rfs_rfsBootStatusGet               
+00024323  sens_dfeParamsGet                  
+00024345  fe_fecssDieIdGet_rom               
+00024361  fe_fecssRfsFaultStatusGet_rom      
+0002437d  fe_sensChirpProfTimeCfgGet_rom     
+00024399  fe_sensPerChirpCfgGet_rom          
+000243b5  fe_sensPerChirpCtrlGet_rom         
+000243d1  fe_DrvGetHandle                    
+000243e7  fe_getDbgLogFptr                   
+00400000  __TI_static_base__                 
+00400000  gHwiP_vectorTable                  
+00400200  __BSS_START                        
+00400200  __start___llvm_prf_bits            
+00400200  __start___llvm_prf_cnts            
+00400200  __stop___llvm_prf_bits             
+00400200  __stop___llvm_prf_cnts             
+00404200  gMainTaskStack                     
+0040b600  gMMWave_MCB                        
+0040b8a0  gHwiCtrl                           
+0040c010  _CIOBUF_                           
+0040c010  __CIOBUF_                          
+0040c430  HwaParamsetIntr                    
+0040c530  xQueueRegistry                     
+0040c7bc  gMainTaskObj                       
+0040c838  gHwaObject                         
+0040ca88  gMmwOsalMutex                      
+0040cae8  gMmwOsalSem                        
+0040cc3c  gRovDummyQueue                     
+0040ccc4  AppDebugData                       
+0040cd08  gClockCtrl                         
+0040cda0  gTimerHwiObj                       
+0040ce60  gFlashObject_MX25V1635F            
+0040cedc  gFlashHandle                       
+0040cee0  gMainTask                          
+0040cee4  gTimerBaseAddr                     
+0040cf00  __BSS_END                          
+0040e595  HWA_configCommon                   
+0040f5c9  HWA_configParamSet                 
+00410869  SOC_rcmEnablePeripheralClock       
+00410d5d  HwiP_enableInt                     
+00410dcb  HwiP_restore                       
+00410de7  HwiP_disableInt                    
+00410e7f  HwiP_restoreInt                    
+00410f1d  HwiP_clearInt                      
+00410f5b  HwiP_setPri                        
+0041101d  HwiP_Params_init                   
+00411045  HwiP_construct                     
+00411101  HwiP_destruct                      
+00411147  HwiP_post                          
+0041116b  HwiP_disable                       
+00411187  HwiP_enable                        
+0041119f  HwiP_init                          
+00411227  HWA_init                           
+00411b07  __aeabi_ldiv0                      
+00411b09  MMWave_openLink                    
+00412aab  HWA_open                           
+00413429  QSPI_edmaTransfer                  
+0041370f  UART_edmaChannelConfig             
+00413c85  UART_open                          
+004148a1  MpuP_RegionAttrs_init              
+004148cf  MpuP_setRegion                     
+004149c5  MpuP_enable                        
+00414a23  MpuP_disable                       
+00414a51  MpuP_isEnable                      
+00414a61  MpuP_init                          
+00414f57  vPortConfigTimerForRunTimeStats    
+0041537d  MMWave_deviceGetVersion            
+0041556f  QSPI_edmaChannelConfig             
+00415b09  QSPI_open                          
+00415ea5  __aeabi_dsub                       
+00415ea5  __subdf3                           
+00415eaf  __adddf3                           
+00415eaf  __aeabi_dadd                       
+0041605b  pvHeapMalloc                       
+004163bd  UART_writeDma                      
+00416711  UART_close                         
+004168b9  xQueueSemaphoreTake                
+00416bed  TaskP_construct                    
+00416d7d  EDMA_open                          
+00417085  ClockP_init                        
+004171fb  UART_write                         
+004174d9  QSPI_readCmd                       
+00417643  xQueueGenericSend                  
+004177ad  __aeabi_memcpy                     
+004177ad  __aeabi_memcpy4                    
+004177ad  __aeabi_memcpy8                    
+004177b1  sqrt                               
+004177b1  sqrtl                              
+00417919  xTaskIncrementTick                 
+00417a81  EDMA_unregisterIntr                
+00417be5  QSPI_writeCmd                      
+00417e99  xTaskResumeAll                     
+00417fed  xQueueReceive                      
+00418281  floor                              
+00418281  floorl                             
+0041876d  EDMA_registerIntr                  
+004188a5  __aeabi_ddiv                       
+004188a5  __divdf3                           
+004189db  TimerP_setup                       
+00418d71  HWA_configRam                      
+00419217  MMWave_factoryCalibConfig          
+00419339  MMWave_configLink                  
+00419571  vTaskDelete                        
+0041968d  xTaskPriorityInherit               
+00419bf1  SysTickTimerP_setup                
+00419f17  MMWave_LinkInitCommon              
+0041a22f  HwiP_interrupt_handler             
+0041a285  HwiP_nmi_handler                   
+0041a2bd  HwiP_hardFault_handler             
+0041a2d1  HwiP_memFault_handler              
+0041a2e5  HwiP_busFault_handler              
+0041a2f9  HwiP_usageFault_handler            
+0041a30d  HwiP_reserved_handler              
+0041a321  HwiP_debugMon_handler              
+0041a334  C$$EXIT                            
+0041a335  abort                              
+0041a339  round                              
+0041a339  roundl                             
+0041a541  __aeabi_dmul                       
+0041a541  __muldf3                           
+0041a63d  free                               
+0041a739  MMWave_getChirpHandle              
+0041a833  MMWave_addChirp                    
+0041a92b  vTaskPriorityDisinheritAfterTimeout
+0041ab17  MMWave_init                        
+0041adf3  MMWave_addProfile                  
+0041aee1  AddrTranslateP_getLocalAddr        
+0041afc9  MMWave_open                        
+0041b18f  UART_flushTxFifo                   
+0041b41f  MMWave_start                       
+0041b5cf  vTaskStartScheduler                
+0041b69f  EDMADisableChInShadowRegRegion     
+0041b76d  SOC_rcmSetPeripheralClock          
+0041b83b  rl_mmWaveLinkInit                  
+0041b909  EDMAEnableChInShadowRegRegion      
+0041b9d5  MMWave_executeLink                 
+0041bc39  cosf                               
+0041bd01  rl_mmWaveDfpVerGet                 
+0041bdc3  EDMAMapChToEvtQ                    
+0041be83  MMWave_getChirpCfg                 
+0041c003  xQueueGenericSendFromISR           
+0041c0c1  Board_flashOpen                    
+0041c3a9  EDMAConfigureChannelRegion         
+0041c45f  Flash_offsetToBlkPage              
+0041c515  QSPI_edmaChannelFree               
+0041c5cb  TimerP_init                        
+0041c681  vTaskSwitchContext                 
+0041c737  MMWave_getProfileHandle            
+0041c7eb  SOC_rcmGetPeripheralClock          
+0041c89f  xTaskPriorityDisinherit            
+0041ca05  xQueueReceiveFromISR               
+0041cb67  UART_init                          
+0041cc19  __udivmoddi4                       
+0041cd77  xQueueGiveFromISR                  
+0041ced1  EDMA_close                         
+0041cf7b  xTaskRemoveFromEventList           
+0041d35f  EDMASetPaRAM                       
+0041d681  xQueueGenericReset                 
+0041d71f  MMWave_config                      
+0041d8f5  floorf                             
+0041d991  SemaphoreP_pend                    
+0041dac5  xTaskCheckForTimeOut               
+0041db5f  MMWave_getProfileCfg               
+0041dbf7  QSPI_init                          
+0041dd1f  xTimerGenericCommand               
+0041ddb3  EDMAUnmapChToEvtQ                  
+0041de45  SOC_rcmEnableADPLLClock            
+0041ded7  SemaphoreP_constructBinary         
+0041df69  _DebugP_logZone                    
+0041e1a7  EDMADisableTransferRegion          
+0041e233  EDMAEnableTransferRegion           
+0041e2bf  EDMA_init                          
+0041e34b  MMWave_execute                     
+0041e3d7  MMWave_getNumProfiles              
+0041e463  MMWave_getTemperatureReport        
+0041e601  ClockP_getTimeUsec                 
+0041e791  Drivers_uartInit                   
+0041e811  HWA_enable                         
+0041e911  MMWave_getNumChirps                
+0041e98f  roundf                             
+0041ea0d  _DebugP_assert                     
+0041eb05  SemaphoreP_post                    
+0041ebf9  xTimerCreateTimerTask              
+0041ed5d  ClockP_usleep                      
+0041edd1  EDMACCPaRAMEntry_init              
+0041eeb9  rl_fecssDevPwrOn                   
+0041ef2d  EDMAClrMissEvtRegion               
+0041ef9f  QSPI_setPreScaler                  
+0041f083  xTaskCreateStatic                  
+0041f0f5  SemaphoreP_constructMutex          
+0041f165  __aeabi_d2f                        
+0041f165  __truncdfsf2                       
+0041f1d3  MMWave_initLink                    
+0041f23f  __gedf2                            
+0041f23f  __gtdf2                            
+0041f2ab  __cmpdf2                           
+0041f2ab  __eqdf2                            
+0041f2ab  __ledf2                            
+0041f2ab  __ltdf2                            
+0041f2ab  __nedf2                            
+0041f383  QSPI_close                         
+0041f457  vListInsert                        
+0041f4c1  EDMA_getBaseAddr                   
+0041f529  HWA_enableDoneInterrupt            
+0041f58d  vQueueWaitForMessageRestricted     
+0041f5f1  xPortPendSVHandler                 
+0041f6b7  Flash_open                         
+0041f7dd  __aeabi_dcmpeq                     
+0041f7f1  __aeabi_dcmplt                     
+0041f805  __aeabi_dcmple                     
+0041f819  __aeabi_dcmpge                     
+0041f82d  __aeabi_dcmpgt                     
+0041f83f  EDMAFreeChannelRegion              
+0041f901  MMWave_startLink                   
+0041f961  pxPortInitialiseStack              
+0041f9bf  xPortStartScheduler                
+0041fb31  GPIO_setDirMode                    
+0041fb8b  QSPI_writeConfigMode               
+0041fbe5  System_init                        
+0041fdf9  SOC_virtToPhy                      
+0041fe51  EDMA_getHandle                     
+0041fea7  MMWave_listCat                     
+0041fefd  main                               
+0041fffb  vQueueUnregisterQueue              
+0042004f  EDMAReadIntrStatusRegion           
+004200a1  MMWave_decodeError                 
+00420197  Pinmux_config                      
+0042023b  vQueueAddToRegistry                
+0042028d  xQueueTakeMutexRecursive           
+0042032f  xQueueGiveMutexRecursive           
+0042037f  EDMAClrEvtRegion                   
+004203cd  EDMAClrIntrRegion                  
+0042041b  EDMADisableDmaEvtRegion            
+00420469  EDMADisableEvtIntrRegion           
+004204b7  EDMAEnableDmaEvtRegion             
+00420505  EDMASetEvtRegion                   
+004205a1  QSPI_getHandle                     
+0042068b  vPortTimerTickHandler              
+004206d9  Board_flashClose                   
+00420809  EDMAEnableEvtIntrRegion            
+00420855  EDMAMapQdmaChToPaRAM               
+004208ed  QSPI_readMemMapMode                
+00420985  UART_getHandle                     
+004209d1  HWA_setSoftwareTrigger             
+00420a1b  QSPI_intClear                      
+00420a65  QSPI_intDisable                    
+00420aaf  vTaskDelay                         
+00420af9  xQueueGenericCreateStatic          
+00420b43  _c_int00                           
+00420b8d  Flash_read                         
+00420bd5  Flash_write                        
+00420c1d  SOC_rcmSetM4ClockSrc               
+00420c65  __aeabi_d2iz                       
+00420c65  __fixdfsi                          
+00420cad  rl_fecssRfFactoryCal               
+00420cf5  rl_fecssRfRuntimeCal               
+00420d3d  rl_fecssRlRuntimeTxClpcCal         
+00420d85  uxListRemove                       
+00420dcd  MMWave_encodeError                 
+00420e13  MMWave_osalSemCreate               
+00420e9f  MMWave_listAdd                     
+00420ee3  MMWave_osalMutexCreate             
+00420f6b  SOC_controlModuleUnlockMMR         
+004210c1  __aeabi_d2uiz                      
+004210c1  __fixunsdfsi                       
+0042118d  MMWave_listRemove                  
+00421315  Power_idleFunc                     
+00421415  DebugP_uartLogWriterPutChar        
+00421453  Flash_eraseBlk                     
+0042150d  rl_fecssDevClockCtrl               
+0042154b  rl_fecssDevRdifCtrl                
+00421589  rl_fecssRfFactoryCalDataSet        
+004215c7  rl_fecssRfPwrOnOff                 
+00421605  rl_fecssRfRxTxCalDataGet           
+00421643  rl_fecssRfRxTxCalDataSet           
+00421681  rl_fecssTempMeasCfg                
+004216bf  rl_fecssTempMeasTrig               
+004216fd  rl_sensChirpProfComnCfg            
+0042173b  rl_sensChirpProfTimeCfg            
+00421779  rl_sensDynPwrSaveDis               
+004217b7  rl_sensFrameCfg                    
+004217f5  rl_sensSensorStart                 
+00421833  vPortSuppressTicksAndSleep         
+004218ad  HeapP_construct                    
+00421961  SOC_controlModuleLockMMR           
+004219d5  vListInsertEnd                     
+00421ab7  EDMAQdmaClrMissEvtRegion           
+00421b61  __aeabi_f2d                        
+00421b61  __extendsfdf2                      
+00421b99  xTaskGetSchedulerState             
+00421bd1  __TI_auto_init_nobinit_nopinit     
+00421c09  EDMA_getRegionId                   
+00421c75  vTaskPlaceOnEventListRestricted    
+00421cad  __TI_writemsg                      
+00421cd7  C$$IO$$                            
+00421ce1  ClockP_timerTickIsr                
+00421d77  xQueueCreateMutexStatic            
+00421da9  Flash_close                        
+00421dd9  GPIO_pinWriteHigh                  
+00421e09  GPIO_pinWriteLow                   
+00421e39  QSPI_setReadCmd                    
+00421e69  QSPI_setWriteCmd                   
+00421e99  __TI_readmsg                       
+00421ec9  __aeabi_dcmpun                     
+00421ec9  __unorddf2                         
+00421f59  vPortEnterCritical                 
+00421f89  QSPI_EdmaParams_init               
+00421fb7  QSPI_readCmdParams_init            
+00421fe5  QSPI_writeCmdParams_init           
+00422013  TimerP_Params_init                 
+00422041  __aeabi_i2d                        
+00422041  __floatsidf                        
+004220cb  vListInitialise                    
+004220f9  DebugP_logZoneEnable               
+00422125  Dpl_init                           
+00422151  MMWave_osalMutexLock               
+0042217d  MMWave_osalSemWait                 
+004221a9  QSPI_setAddressByteCount           
+004221d5  QSPI_setDummyBitCount              
+00422201  QSPI_setRxLines                    
+0042222d  QSPI_transaction_init              
+00422259  SysTickTimerP_Params_init          
+00422285  TaskP_Params_init                  
+004222b1  mathUtils_ceilLog2                 
+00422309  pvTaskIncrementMutexHeldCount      
+00422335  vApplicationGetIdleTaskMemory      
+00422361  vApplicationGetTimerTaskMemory     
+0042238d  QSPI_setMemAddrSpace               
+004223b7  SOC_getEfusePgVersion              
+00422489  SOC_isDeviceAOP                    
+00422501  vQueueDelete                       
+00422529  vprintf_                           
+00422551  EDMADisableQdmaEvtRegion           
+00422577  EDMAEnableQdmaEvtRegion            
+0042259d  EDMAGetIntrStatusRegion            
+004225c3  EDMAIntrStatusHighGetRegion        
+00422681  vHeapCreateStatic                  
+004226a7  vPortExitCritical                  
+004226cd  vTaskPlaceOnEventList              
+004226f3  HwiP_inISR                         
+00422717  _DebugP_assertNoLog                
+0042275f  _system_pre_init                   
+004227d1  vPortSVCHandler                    
+004227f5  vTaskInternalSetTimeOutState       
+00422819  EDMAChannelToParamMap              
+0042287f  stack_init                         
+004228a1  ClockP_usecToTicks                 
+004228e1  HeapP_alloc                        
+00422921  __aeabi_ui2d                       
+00422921  __floatunsidf                      
+00422941  vPortFree                          
+00422961  TimerP_isr0                        
+0042299d  Board_driversOpen                  
+004229d5  SOC_moduleClockEnable              
+00422a45  SOC_clocksEnable                   
+00422a5f  SOC_moduleSetClockFrequency        
+00422a79  SysTickTimerP_start                
+00422a93  SysTickTimerP_stop                 
+00422aad  EDMA_isInterruptEnabled            
+00422af5  TaskP_yield                        
+00422b0d  EDMA_allocDmaChannel               
+00422b23  EDMA_allocParam                    
+00422b39  EDMA_allocTcc                      
+00422b4f  EDMA_freeDmaChannel                
+00422b65  EDMA_freeParam                     
+00422b7b  EDMA_freeTcc                       
+00422bbd  MMWave_osalMutexDelete             
+00422bd3  MMWave_osalSemDelete               
+00422bff  SemaphoreP_destruct                
+00422c15  TimerP_stop                        
+00422c2b  freertos_main                      
+00422c41  DebugP_uartSetDrvIndex             
+00422c91  TimerP_clearOverflowInt            
+00422cb9  __aeabi_uldivmod                   
+00422ce1  putchar_                           
+00422d09  xTaskGetCurrentTaskHandle          
+00422d1d  xTaskGetTickCount                  
+00422d31  GPIO_moduleEnable                  
+00422d43  MMWave_osalMutexUnlock             
+00422d55  MMWave_osalSemSignal               
+00422d79  SysTickTimerP_getCount             
+00422d8b  SysTickTimerP_getReloadCount       
+00422d9d  mathUtils_floorLog2                
+00422daf  TI_memcpy_small                    
+00422f31  lroundf                            
+00422f41  vTaskSuspendAll                    
+00422f51  ClockP_getTimerCount               
+00422f5f  MMWave_decodeErrorLevel            
+00422f89  vListInitialiseItem                
+00422f97  vTaskMissedYield                   
+00422fa5  TI_memset_small                    
+00422fef  CacheP_inv                         
+00422ffb  CacheP_wb                          
+00423013  MMWave_listGetHead                 
+0042301f  MMWave_listGetNext                 
+00423037  Board_driversClose                 
+0042303f  ClockP_getTicks                    
+00423047  ClockP_timerClearOverflowInt       
+00423069  __aeabi_memclr                     
+00423069  __aeabi_memclr4                    
+00423069  __aeabi_memclr8                    
+00423079  __mpu_init                         
+00423080  __aeabi_ctype_table_               
+00423080  __aeabi_ctype_table_C              
+00424f98  uxTopUsedPriority                  
+00424fa0  Power_module                       
+00425160  gFlashDevCfg_MX25V1635F            
+004251dc  __TI_cleanup_ptr                   
+004251e0  __TI_dtors_ptr                     
+00425304  FreeRTOS_errno                     
+00425408  gMpuRegionConfig                   
+004254f4  gFlashAttrs_MX25V1635F             
+00425524  gHwaAttrs                          
+00425554  MMWave_ISRHandle                   
+004255a4  gFlashNorQspiFxns                  
+004255d8  gClockConfig                       
+004255ec  gFlashConfig                       
+004255fc  gFlashToSpiProtocolMap             
+0042560c  gAddrTranslateConfig               
+00425618  gMpuConfig                         
+00425624  gEdmaConfig                        
+0042562c  gFlashParams                       
+00425634  gQspiConfig                        
+00425644  gUartConfig                        
+00425678  gDebugLogZone                      
+0042567c  gDebugP_uartDrvIndex               
+00425680  gEdmaConfigNum                     
+00425688  gFlashConfigNum                    
+0042568c  gHwaConfigNum                      
+00425690  gHwaObjectPtr                      
+00425694  gQspiConfigNum                     
+0042569c  gUartConfigNum                     
+004256b4  pxCurrentTCB                       
+00458000  __stack                            
+0045a000  __STACK_END                        
+0045a000  _sys_memory                        
+ffffffff  __TI_pprof_out_hndl                
+ffffffff  __TI_prof_data_size                
+ffffffff  __TI_prof_data_start               
+ffffffff  __binit__                          
+ffffffff  binit                              
+UNDEFED   __TI_CINIT_Base                    
+UNDEFED   __TI_CINIT_Limit                   
+UNDEFED   __TI_Handler_Table_Base            
+UNDEFED   __TI_Handler_Table_Limit           
+UNDEFED   _system_post_cinit                 
+
+[555 symbols]
